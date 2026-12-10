@@ -2305,6 +2305,15 @@ h4 {
   color: var(--muted);
   font-size: 11px;
 }
+.drawer__demo {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fbf3e4;
+  color: #7a4f12;
+  font-size: 12px;
+  line-height: 1.45;
+}
 .drawer__total {
   font-family: var(--display);
   font-weight: 700;

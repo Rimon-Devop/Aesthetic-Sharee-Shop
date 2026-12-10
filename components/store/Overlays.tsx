@@ -8,12 +8,14 @@ import { SIZES } from "@/lib/content";
 import { inr, FREE_SHIPPING_OVER } from "@/lib/pricing";
 import { CATEGORY_LABELS } from "@/lib/types";
 import { useStore } from "./StoreContext";
+import { IS_STATIC } from "@/lib/env";
 import { Arrow, Close, Heart, Minus, Plus } from "./Icons";
 
 /* ── Cart drawer ───────────────────────────────────────────────────────── */
 
 export function CartDrawer() {
   const { lines, cartOpen, setCartOpen, setQty, totals } = useStore();
+  const [demoNote, setDemoNote] = useState(false);
   useEffect(() => {
     if (!cartOpen) return;
     const k = (e: KeyboardEvent) => e.key === "Escape" && setCartOpen(false);
@@ -89,9 +91,23 @@ export function CartDrawer() {
                 <span>Total</span>
                 <span>{inr(totals.total)}</span>
               </div>
-              <Link href="/checkout" className="btn btn--maroon btn--block" onClick={() => setCartOpen(false)}>
-                Checkout <span className="btn__dot"><Arrow size={12} /></span>
-              </Link>
+              {IS_STATIC ? (
+                <>
+                  <button className="btn btn--maroon btn--block" onClick={() => setDemoNote(true)}>
+                    Checkout <span className="btn__dot"><Arrow size={12} /></span>
+                  </button>
+                  {demoNote && (
+                    <p className="drawer__demo" role="status">
+                      This is the static preview hosted on GitHub Pages. Checkout, payments and the admin panel run on the full-stack version (see the
+                      README).
+                    </p>
+                  )}
+                </>
+              ) : (
+                <Link href="/checkout" className="btn btn--maroon btn--block" onClick={() => setCartOpen(false)}>
+                  Checkout <span className="btn__dot"><Arrow size={12} /></span>
+                </Link>
+              )}
             </div>
           </>
         )}
@@ -210,6 +226,10 @@ export function Footer() {
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     setState("busy");
+    if (IS_STATIC) {
+      setState("ok");
+      return;
+    }
     const r = await fetch("/api/newsletter", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) }).catch(() => null);
     setState(r?.ok ? "ok" : "err");
   };

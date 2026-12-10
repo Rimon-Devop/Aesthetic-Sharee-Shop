@@ -76,7 +76,14 @@ lib/
   stripe.ts                Stripe client
 ```
 
-## Deploying
+## Live preview on GitHub Pages
+
+GitHub Pages can only host static files, so a GitHub Actions workflow (`.github/workflows/pages.yml`) builds a static copy of the storefront on every push to `main`.
+Every section, the cart and the wishlist work there. Checkout, payments and the admin panel need the full-stack deploy below.
+
+To build the static copy yourself: `PAGES_BASE_PATH=/Aesthetic-Sharee-Shop npm run build:pages` (output in `out/`).
+
+## Deploying the full store
 
 The database is a SQLite file, so deploy somewhere with a persistent disk (Render, Railway or Fly.io, for example).
 Set `DATABASE_PATH` to a file on that disk, and set `ADMIN_PASSWORD`, `SESSION_SECRET` and `NEXT_PUBLIC_SITE_URL`.

@@ -4,6 +4,9 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { SEED_PRODUCTS } from "./seed";
+import { slugify } from "./slug";
+
+export { slugify };
 import type { Order, OrderItem, OrderStatus, Customer, Product, Section, Category, Palette } from "./types";
 
 const DB_PATH = process.env.DATABASE_PATH || path.join(process.cwd(), "data", "thari.db");
@@ -11,14 +14,6 @@ const DB_PATH = process.env.DATABASE_PATH || path.join(process.cwd(), "data", "t
 declare global {
   // eslint-disable-next-line no-var
   var __thariDb: DatabaseSync | undefined;
-}
-
-export function slugify(s: string) {
-  return s
-    .toLowerCase()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
 }
 
 function open(): DatabaseSync {

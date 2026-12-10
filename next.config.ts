@@ -1,7 +1,19 @@
 import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  serverExternalPackages: ["stripe"],
-};
+// STATIC_EXPORT=1 builds the storefront as plain files for GitHub Pages (see scripts/build-pages.mjs).
+const isStatic = process.env.STATIC_EXPORT === "1";
+const basePath = process.env.PAGES_BASE_PATH || "";
+
+const nextConfig: NextConfig = isStatic
+  ? {
+      output: "export",
+      basePath,
+      trailingSlash: true,
+      images: { unoptimized: true },
+      env: { NEXT_PUBLIC_STATIC: "1" },
+    }
+  : {
+      serverExternalPackages: ["stripe"],
+    };
 
 export default nextConfig;
