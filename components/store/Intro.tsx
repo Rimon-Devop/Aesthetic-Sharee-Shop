@@ -1,13 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Curtain, Showroom } from "@/components/art/Scenes";
+import { useEffect, useRef, useState } from "react";
+import { Showroom } from "@/components/art/Scenes";
+import { asset } from "@/lib/asset";
 import { TICKER } from "@/lib/content";
 import { Arrow } from "./Icons";
 
-/** Silk curtain that lifts on first visit of the session. */
+/** Theatre curtain film that rises on the first visit of the session, then fades away. */
 export function Loader() {
-  const [stage, setStage] = useState<"show" | "lift" | "done">("show");
+  const [stage, setStage] = useState<"show" | "fade" | "done">("show");
+  const video = useRef<HTMLVideoElement>(null);
+
   useEffect(() => {
     let seen = false;
     try {
@@ -16,22 +19,50 @@ export function Loader() {
     } catch {}
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (seen || reduce) return setStage("done");
-    const a = setTimeout(() => setStage("lift"), 1500);
-    const b = setTimeout(() => setStage("done"), 2700);
-    return () => (clearTimeout(a), clearTimeout(b));
+    document.body.style.overflow = "hidden";
+    const v = video.current;
+    if (v) {
+      v.playbackRate = 1.5;
+      v.play().catch(() => setStage("fade"));
+    }
+    // Safety net if the video can't load or play.
+    const t = setTimeout(() => setStage("fade"), 6500);
+    return () => {
+      clearTimeout(t);
+      document.body.style.overflow = "";
+    };
   }, []);
+
+  useEffect(() => {
+    if (stage !== "fade") return;
+    document.body.style.overflow = "";
+    const t = setTimeout(() => setStage("done"), 900);
+    return () => clearTimeout(t);
+  }, [stage]);
+
   if (stage === "done") return null;
   return (
-    <div className={`loader ${stage === "lift" ? "is-lifting" : ""}`} aria-hidden="true">
-      <Curtain className="loader__curtain" />
-      <svg className="loader__edge" viewBox="0 0 1200 80" preserveAspectRatio="none">
-        <path d="M0 0 H1200 V30 C1050 80 900 10 750 50 C600 90 450 20 300 55 C180 80 80 40 0 60Z" fill="#7c0a14" />
-      </svg>
+    <div className={`loader ${stage === "fade" ? "is-fading" : ""}`} aria-hidden="true">
+      <video
+        ref={video}
+        className="loader__video"
+        src={asset("/media/intro/curtain-lift.mp4")}
+        poster={asset("/media/intro/curtain-lift-poster.webp")}
+        muted
+        playsInline
+        preload="auto"
+        onTimeUpdate={(e) => e.currentTarget.currentTime >= 6.2 && setStage("fade")}
+        onEnded={() => setStage("fade")}
+        onError={() => setStage("fade")}
+      />
       <div className="loader__brand">
         <span className="loader__word">THARI</span>
         <span className="loader__sub">Kanchipuram Silks · Est. 1962</span>
         <span className="loader__bar" />
       </div>
+      <button className="loader__skip" onClick={() => setStage("fade")} aria-label="Skip intro">
+        Skip
+      </button>
     </div>
   );
 }
@@ -54,7 +85,18 @@ export function Hero() {
       <div className="hero__frame">
         {SLIDES.map((s, n) => (
           <div key={n} className={`hero__slide ${n === i ? "is-on" : ""}`} aria-hidden={n !== i}>
-            <Showroom variant={n as 0 | 1} className="hero__art" />
+            {n === 0 ? (
+              <div className="hero__photo">
+                <img src={asset("/media/hero/slide-1.webp")} alt="" className="hero__photo-bg" />
+                <img
+                  src={asset("/media/hero/slide-1.webp")}
+                  alt="A woman in a maroon Kanjivaram silk saree with a gold zari border, standing in a temple courtyard"
+                  className="hero__photo-main"
+                />
+              </div>
+            ) : (
+              <Showroom variant={1} className="hero__art" />
+            )}
           </div>
         ))}
         <div className="hero__copy" key={i}>

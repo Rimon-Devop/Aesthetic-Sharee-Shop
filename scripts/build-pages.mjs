@@ -26,7 +26,7 @@ try {
     .replace("listProducts()", "staticProducts()");
   fs.writeFileSync(page, staticPage);
 
-  fs.rmSync(path.join(root, ".next"), { recursive: true, force: true });
+  fs.rmSync(path.join(root, ".next"), { recursive: true, force: true, maxRetries: 5, retryDelay: 300 });
   execSync("npx next build", {
     stdio: "inherit",
     env: { ...process.env, STATIC_EXPORT: "1", NEXT_PUBLIC_STATIC: "1" },

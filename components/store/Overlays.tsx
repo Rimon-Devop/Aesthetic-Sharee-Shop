@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ProductArt, Figure } from "@/components/art/Silk";
-import { Curtain } from "@/components/art/Scenes";
+import { asset } from "@/lib/asset";
 import { SIZES } from "@/lib/content";
 import { inr, FREE_SHIPPING_OVER } from "@/lib/pricing";
 import { CATEGORY_LABELS } from "@/lib/types";
@@ -236,7 +236,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="footer__card">
-        <Curtain className="footer__silk" />
+        <img src={asset("/media/intro/curtain.webp")} alt="" className="footer__silk" loading="lazy" />
         <div className="footer__grid">
           <div className="footer__brand">
             <h2>
