@@ -1,0 +1,892 @@
+[
+  {
+    "id": "HERO-01",
+    "section": "hero",
+    "slug": "woven-for-the-divine",
+    "name": "Hero slide 1: Woven for the Divine",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/hero/HERO-01_woven-for-the-divine.png",
+    "alreadyMade": true
+  },
+  {
+    "id": "HERO-02",
+    "section": "hero",
+    "slug": "made-to-move-with-you",
+    "name": "Hero slide 2: Made to move with you",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/hero/HERO-02_made-to-move-with-you.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MOODS-01",
+    "section": "moods",
+    "slug": "mayil-kanjivaram",
+    "name": "Mayil Kanjivaram",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/moods/MOODS-01_mayil-kanjivaram.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MOODS-02",
+    "section": "moods",
+    "slug": "ivory-elephant-border",
+    "name": "Ivory Elephant Border",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/moods/MOODS-02_ivory-elephant-border.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MOODS-03",
+    "section": "moods",
+    "slug": "arakku-temple-silk",
+    "name": "Arakku Temple Silk",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/moods/MOODS-03_arakku-temple-silk.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MOODS-04",
+    "section": "moods",
+    "slug": "manjal-mangalam",
+    "name": "Manjal Mangalam",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/moods/MOODS-04_manjal-mangalam.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MOODS-05",
+    "section": "moods",
+    "slug": "royal-cobalt-kanjivaram",
+    "name": "Royal Cobalt Kanjivaram",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/moods/MOODS-05_royal-cobalt-kanjivaram.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MOODS-06",
+    "section": "moods",
+    "slug": "rani-pink-pattu",
+    "name": "Rani Pink Pattu",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/moods/MOODS-06_rani-pink-pattu.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "LOOKS-01",
+    "section": "looks",
+    "slug": "peacock-morning",
+    "name": "Peacock Morning",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/looks/LOOKS-01_peacock-morning.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "LOOKS-02",
+    "section": "looks",
+    "slug": "ivory-muhurtham",
+    "name": "Ivory Muhurtham",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/looks/LOOKS-02_ivory-muhurtham.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "LOOKS-03",
+    "section": "looks",
+    "slug": "cobalt-evening",
+    "name": "Cobalt Evening",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/looks/LOOKS-03_cobalt-evening.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "LOOKS-04",
+    "section": "looks",
+    "slug": "rani-sangeet",
+    "name": "Rani Sangeet",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/looks/LOOKS-04_rani-sangeet.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "LOOKS-05",
+    "section": "looks",
+    "slug": "arakku-festival",
+    "name": "Arakku Festival",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/looks/LOOKS-05_arakku-festival.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "LOOKS-06",
+    "section": "looks",
+    "slug": "turmeric-pooja",
+    "name": "Turmeric Pooja",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/looks/LOOKS-06_turmeric-pooja.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "JEWEL-01",
+    "section": "jewellery",
+    "slug": "emerald-temple-choker",
+    "name": "Emerald Temple Choker",
+    "type": "image",
+    "ratio": "1:1",
+    "driveFile": "THARI Media/jewellery/JEWEL-01_emerald-temple-choker.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "JEWEL-02",
+    "section": "jewellery",
+    "slug": "emerald-jhumkas",
+    "name": "Emerald Jhumkas with Pearl Fringe",
+    "type": "image",
+    "ratio": "1:1",
+    "driveFile": "THARI Media/jewellery/JEWEL-02_emerald-jhumkas.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "JEWEL-03",
+    "section": "jewellery",
+    "slug": "elephant-oddiyanam",
+    "name": "Elephant Motif Oddiyanam",
+    "type": "image",
+    "ratio": "1:1",
+    "driveFile": "THARI Media/jewellery/JEWEL-03_elephant-oddiyanam.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "JEWEL-04",
+    "section": "jewellery",
+    "slug": "cobalt-bangle-stack",
+    "name": "Cobalt and Gold Bangle Stack",
+    "type": "image",
+    "ratio": "1:1",
+    "driveFile": "THARI Media/jewellery/JEWEL-04_cobalt-bangle-stack.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "JEWEL-05",
+    "section": "jewellery",
+    "slug": "lakshmi-coin-necklace",
+    "name": "Lakshmi Coin Necklace",
+    "type": "image",
+    "ratio": "1:1",
+    "driveFile": "THARI Media/jewellery/JEWEL-05_lakshmi-coin-necklace.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "PICK-01",
+    "section": "pick",
+    "slug": "monsoon-silk",
+    "name": "Monsoon Silk",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/pick/PICK-01_monsoon-silk.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "PICK-02",
+    "section": "pick",
+    "slug": "sindoor-zari",
+    "name": "Sindoor Zari",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/pick/PICK-02_sindoor-zari.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "PICK-03",
+    "section": "pick",
+    "slug": "magenta-shot-silk",
+    "name": "Magenta Shot Silk",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/pick/PICK-03_magenta-shot-silk.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "PICK-04",
+    "section": "pick",
+    "slug": "palace-check",
+    "name": "Palace Check",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/pick/PICK-04_palace-check.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "PICK-05",
+    "section": "pick",
+    "slug": "bengal-garden",
+    "name": "Bengal Garden",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/pick/PICK-05_bengal-garden.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "PICK-06",
+    "section": "pick",
+    "slug": "kanchi-rani",
+    "name": "Kanchi Rani",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/pick/PICK-06_kanchi-rani.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "PICK-07",
+    "section": "pick",
+    "slug": "benares-gold",
+    "name": "Benares Gold",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/pick/PICK-07_benares-gold.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "PICK-08",
+    "section": "pick",
+    "slug": "korvai-check",
+    "name": "Korvai Check",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/pick/PICK-08_korvai-check.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "PICK-09",
+    "section": "pick",
+    "slug": "murshidabad-maroon",
+    "name": "Murshidabad Maroon",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/pick/PICK-09_murshidabad-maroon.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-01",
+    "section": "rack",
+    "slug": "mayil-kanjivaram",
+    "name": "Mayil Kanjivaram",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-01_mayil-kanjivaram.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-02",
+    "section": "rack",
+    "slug": "ivory-elephant-border",
+    "name": "Ivory Elephant Border",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-02_ivory-elephant-border.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-03",
+    "section": "rack",
+    "slug": "arakku-temple-silk",
+    "name": "Arakku Temple Silk",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-03_arakku-temple-silk.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-04",
+    "section": "rack",
+    "slug": "manjal-mangalam",
+    "name": "Manjal Mangalam",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-04_manjal-mangalam.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-05",
+    "section": "rack",
+    "slug": "royal-cobalt-kanjivaram",
+    "name": "Royal Cobalt Kanjivaram",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-05_royal-cobalt-kanjivaram.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-06",
+    "section": "rack",
+    "slug": "rani-pink-pattu",
+    "name": "Rani Pink Pattu",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-06_rani-pink-pattu.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-07",
+    "section": "rack",
+    "slug": "neelam-zari-stripe",
+    "name": "Neelam Zari Stripe",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-07_neelam-zari-stripe.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-08",
+    "section": "rack",
+    "slug": "kamalam-half-saree",
+    "name": "Kamalam Half Saree",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-08_kamalam-half-saree.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-09",
+    "section": "rack",
+    "slug": "coral-and-teal-half-saree",
+    "name": "Coral & Teal Half Saree",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-09_coral-and-teal-half-saree.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-10",
+    "section": "rack",
+    "slug": "mustard-and-blue-half-saree",
+    "name": "Mustard & Blue Half Saree",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-10_mustard-and-blue-half-saree.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-11",
+    "section": "rack",
+    "slug": "wine-and-green-half-saree",
+    "name": "Wine & Green Half Saree",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-11_wine-and-green-half-saree.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-12",
+    "section": "rack",
+    "slug": "temple-red-full-sleeve-blouse",
+    "name": "Temple Red Full-Sleeve Blouse",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-12_temple-red-full-sleeve-blouse.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-13",
+    "section": "rack",
+    "slug": "emerald-full-sleeve-blouse",
+    "name": "Emerald Full-Sleeve Blouse",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-13_emerald-full-sleeve-blouse.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-14",
+    "section": "rack",
+    "slug": "ivory-brocade-full-sleeve-blouse",
+    "name": "Ivory Brocade Full-Sleeve Blouse",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-14_ivory-brocade-full-sleeve-blouse.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-15",
+    "section": "rack",
+    "slug": "midnight-navy-full-sleeve-blouse",
+    "name": "Midnight Navy Full-Sleeve Blouse",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-15_midnight-navy-full-sleeve-blouse.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-16",
+    "section": "rack",
+    "slug": "magenta-silk-blouse-with-gold-work",
+    "name": "Magenta Silk Blouse with Gold Work",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-16_magenta-silk-blouse-with-gold-work.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-17",
+    "section": "rack",
+    "slug": "dusty-rose-silk-blouse",
+    "name": "Dusty Rose Silk Blouse",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-17_dusty-rose-silk-blouse.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-18",
+    "section": "rack",
+    "slug": "mustard-half-sleeve-blouse",
+    "name": "Mustard Half-Sleeve Blouse",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-18_mustard-half-sleeve-blouse.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-19",
+    "section": "rack",
+    "slug": "palace-check",
+    "name": "Palace Check",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-19_palace-check.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-20",
+    "section": "rack",
+    "slug": "korvai-check",
+    "name": "Korvai Check",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-20_korvai-check.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-21",
+    "section": "rack",
+    "slug": "koorai-madras-checks",
+    "name": "Koorai Madras Checks",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-21_koorai-madras-checks.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-22",
+    "section": "rack",
+    "slug": "paachai-pattu-checks",
+    "name": "Paachai Pattu Checks",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-22_paachai-pattu-checks.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-23",
+    "section": "rack",
+    "slug": "kalyani-rose-checks",
+    "name": "Kalyani Rose Checks",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-23_kalyani-rose-checks.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-24",
+    "section": "rack",
+    "slug": "benares-gold",
+    "name": "Benares Gold",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-24_benares-gold.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-25",
+    "section": "rack",
+    "slug": "kanchi-zari-brocade",
+    "name": "Kanchi Zari Brocade",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-25_kanchi-zari-brocade.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-26",
+    "section": "rack",
+    "slug": "silver-tissue-brocade",
+    "name": "Silver Tissue Brocade",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-26_silver-tissue-brocade.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "RACK-27",
+    "section": "rack",
+    "slug": "temple-gold-brocade",
+    "name": "Temple Gold Brocade",
+    "type": "image",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/rack/RACK-27_temple-gold-brocade.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MUSE-01",
+    "section": "muse",
+    "slug": "arakku-temple-silk",
+    "name": "Arakku Temple Silk",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/muse/MUSE-01_arakku-temple-silk.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MUSE-02",
+    "section": "muse",
+    "slug": "magenta-shot-silk",
+    "name": "Magenta Shot Silk",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/muse/MUSE-02_magenta-shot-silk.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MUSE-03",
+    "section": "muse",
+    "slug": "neelambari-silk",
+    "name": "Neelambari Silk",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/muse/MUSE-03_neelambari-silk.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MUSE-04",
+    "section": "muse",
+    "slug": "wine-georgette-flight",
+    "name": "Wine Georgette Flight",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/muse/MUSE-04_wine-georgette-flight.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MUSE-05",
+    "section": "muse",
+    "slug": "agni-tissue-silk",
+    "name": "Agni Tissue Silk",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/muse/MUSE-05_agni-tissue-silk.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MUSE-06",
+    "section": "muse",
+    "slug": "mangalam-pattu",
+    "name": "Mangalam Pattu",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/muse/MUSE-06_mangalam-pattu.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MUSE-07",
+    "section": "muse",
+    "slug": "kumkum-bridal-brocade",
+    "name": "Kumkum Bridal Brocade",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/muse/MUSE-07_kumkum-bridal-brocade.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MUSE-08",
+    "section": "muse",
+    "slug": "cocoa-chiffon-drape",
+    "name": "Cocoa Chiffon Drape",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/muse/MUSE-08_cocoa-chiffon-drape.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MUSE-09",
+    "section": "muse",
+    "slug": "sindoor-paithani",
+    "name": "Sindoor Paithani",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/muse/MUSE-09_sindoor-paithani.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "MUSE-10",
+    "section": "muse",
+    "slug": "swarna-kanjivaram",
+    "name": "Swarna Kanjivaram",
+    "type": "image",
+    "ratio": "2:3",
+    "driveFile": "THARI Media/muse/MUSE-10_swarna-kanjivaram.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "FILM-01",
+    "section": "film",
+    "slug": "feel-the-drape",
+    "name": "Feel the drape film",
+    "type": "video",
+    "ratio": "16:9",
+    "driveFile": "THARI Media/film/FILM-01_feel-the-drape.mp4",
+    "alreadyMade": false
+  },
+  {
+    "id": "REEL-01",
+    "section": "reels",
+    "slug": "ponni-kanjivaram",
+    "name": "Ponni Kanjivaram",
+    "type": "video",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/reels/REEL-01_ponni-kanjivaram.mp4",
+    "alreadyMade": false
+  },
+  {
+    "id": "REEL-02",
+    "section": "reels",
+    "slug": "marina-morning",
+    "name": "Marina Morning",
+    "type": "video",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/reels/REEL-02_marina-morning.mp4",
+    "alreadyMade": false
+  },
+  {
+    "id": "REEL-03",
+    "section": "reels",
+    "slug": "kaali-banarasi",
+    "name": "Kaali Banarasi",
+    "type": "video",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/reels/REEL-03_kaali-banarasi.mp4",
+    "alreadyMade": false
+  },
+  {
+    "id": "REEL-04",
+    "section": "reels",
+    "slug": "pachai-pattu",
+    "name": "Pachai Pattu",
+    "type": "video",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/reels/REEL-04_pachai-pattu.mp4",
+    "alreadyMade": false
+  },
+  {
+    "id": "REEL-05",
+    "section": "reels",
+    "slug": "galli-sindoor",
+    "name": "Galli Sindoor",
+    "type": "video",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/reels/REEL-05_galli-sindoor.mp4",
+    "alreadyMade": false
+  },
+  {
+    "id": "REEL-06",
+    "section": "reels",
+    "slug": "arakku-temple-silk",
+    "name": "Arakku Temple Silk",
+    "type": "video",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/reels/REEL-06_arakku-temple-silk.mp4",
+    "alreadyMade": false
+  },
+  {
+    "id": "REEL-07",
+    "section": "reels",
+    "slug": "magenta-shot-silk",
+    "name": "Magenta Shot Silk",
+    "type": "video",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/reels/REEL-07_magenta-shot-silk.mp4",
+    "alreadyMade": false
+  },
+  {
+    "id": "REEL-08",
+    "section": "reels",
+    "slug": "neelambari-silk",
+    "name": "Neelambari Silk",
+    "type": "video",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/reels/REEL-08_neelambari-silk.mp4",
+    "alreadyMade": false
+  },
+  {
+    "id": "REEL-09",
+    "section": "reels",
+    "slug": "wine-georgette-flight",
+    "name": "Wine Georgette Flight",
+    "type": "video",
+    "ratio": "9:16",
+    "driveFile": "THARI Media/reels/REEL-09_wine-georgette-flight.mp4",
+    "alreadyMade": false
+  },
+  {
+    "id": "BRIDAL-01",
+    "section": "bridal",
+    "slug": "kanchi-zari-brocade",
+    "name": "Kanchi Zari Brocade",
+    "type": "image",
+    "ratio": "3:4",
+    "driveFile": "THARI Media/bridal/BRIDAL-01_kanchi-zari-brocade.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "BRIDAL-02",
+    "section": "bridal",
+    "slug": "mangalam-pattu",
+    "name": "Mangalam Pattu",
+    "type": "image",
+    "ratio": "3:4",
+    "driveFile": "THARI Media/bridal/BRIDAL-02_mangalam-pattu.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "BRIDAL-03",
+    "section": "bridal",
+    "slug": "kumkum-bridal-brocade",
+    "name": "Kumkum Bridal Brocade",
+    "type": "image",
+    "ratio": "3:4",
+    "driveFile": "THARI Media/bridal/BRIDAL-03_kumkum-bridal-brocade.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "BRIDAL-04",
+    "section": "bridal",
+    "slug": "bandhej-sangeet-silk",
+    "name": "Bandhej Sangeet Silk",
+    "type": "image",
+    "ratio": "3:4",
+    "driveFile": "THARI Media/bridal/BRIDAL-04_bandhej-sangeet-silk.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "BRIDAL-05",
+    "section": "bridal",
+    "slug": "rani-mehendi-silk",
+    "name": "Rani Mehendi Silk",
+    "type": "image",
+    "ratio": "3:4",
+    "driveFile": "THARI Media/bridal/BRIDAL-05_rani-mehendi-silk.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "BRIDAL-06",
+    "section": "bridal",
+    "slug": "muhurtham-red",
+    "name": "Muhurtham Red",
+    "type": "image",
+    "ratio": "3:4",
+    "driveFile": "THARI Media/bridal/BRIDAL-06_muhurtham-red.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "BRIDAL-07",
+    "section": "bridal",
+    "slug": "varamahalakshmi-gold",
+    "name": "Varamahalakshmi Gold",
+    "type": "image",
+    "ratio": "3:4",
+    "driveFile": "THARI Media/bridal/BRIDAL-07_varamahalakshmi-gold.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "BRIDAL-08",
+    "section": "bridal",
+    "slug": "reception-night-plum",
+    "name": "Reception Night Plum",
+    "type": "image",
+    "ratio": "3:4",
+    "driveFile": "THARI Media/bridal/BRIDAL-08_reception-night-plum.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "WEAVE-01",
+    "section": "weave",
+    "slug": "rani-pink-pattu",
+    "name": "Rani Pink Pattu",
+    "type": "image",
+    "ratio": "1:1",
+    "driveFile": "THARI Media/weave/WEAVE-01_rani-pink-pattu.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "WEAVE-02",
+    "section": "weave",
+    "slug": "monsoon-silk",
+    "name": "Monsoon Silk",
+    "type": "image",
+    "ratio": "1:1",
+    "driveFile": "THARI Media/weave/WEAVE-02_monsoon-silk.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "WEAVE-03",
+    "section": "weave",
+    "slug": "kanchi-rani",
+    "name": "Kanchi Rani",
+    "type": "image",
+    "ratio": "1:1",
+    "driveFile": "THARI Media/weave/WEAVE-03_kanchi-rani.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "WEAVE-04",
+    "section": "weave",
+    "slug": "neelam-zari-stripe",
+    "name": "Neelam Zari Stripe",
+    "type": "image",
+    "ratio": "1:1",
+    "driveFile": "THARI Media/weave/WEAVE-04_neelam-zari-stripe.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "WEAVE-05",
+    "section": "weave",
+    "slug": "koorai-madras-checks",
+    "name": "Koorai Madras Checks",
+    "type": "image",
+    "ratio": "1:1",
+    "driveFile": "THARI Media/weave/WEAVE-05_koorai-madras-checks.png",
+    "alreadyMade": false
+  },
+  {
+    "id": "WEAVE-06",
+    "section": "weave",
+    "slug": "temple-gold-brocade",
+    "name": "Temple Gold Brocade",
+    "type": "image",
+    "ratio": "1:1",
+    "driveFile": "THARI Media/weave/WEAVE-06_temple-gold-brocade.png",
+    "alreadyMade": false
+  }
+]
