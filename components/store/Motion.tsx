@@ -1,16 +1,59 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Figure, Swatch, WeaveRibbon, shade } from "@/components/art/Silk";
 import { REEL_META } from "@/lib/content";
+import { film, photo } from "@/lib/media";
 import { inr } from "@/lib/pricing";
 import type { Product } from "@/lib/types";
 import { useStore } from "./StoreContext";
 import { SectionHead } from "./Intro";
 import { Arrow, ArrowLeft, Close, Heart, Pause, Play, Sound } from "./Icons";
 
-/** A looping "film": animated figure, moving light and drifting zari sparks. */
-function ReelArt({ p, seed }: { p: Product; seed: number }) {
+/**
+ * A reel: the real video when there is one (only the active reel plays, the rest show their poster),
+ * otherwise a drawn looping "film".
+ */
+function ReelArt({
+  p,
+  seed,
+  play = false,
+  videoRef,
+  muted = true,
+  onTime,
+  onEnded,
+}: {
+  p: Product;
+  seed: number;
+  play?: boolean;
+  videoRef?: React.RefObject<HTMLVideoElement | null>;
+  muted?: boolean;
+  onTime?: (pct: number) => void;
+  onEnded?: () => void;
+}) {
+  const clip = film("reels", p.slug);
+  if (clip) {
+    return (
+      <div className="reel-art reel-art--video">
+        {play ? (
+          <video
+            ref={videoRef}
+            src={clip.src}
+            poster={clip.poster}
+            autoPlay
+            muted={muted}
+            loop={!onEnded}
+            playsInline
+            preload="metadata"
+            onTimeUpdate={(e) => onTime?.((e.currentTarget.currentTime / (e.currentTarget.duration || 10)) * 100)}
+            onEnded={onEnded}
+          />
+        ) : (
+          <img src={clip.poster} alt="" loading="lazy" draggable={false} />
+        )}
+      </div>
+    );
+  }
   return (
     <div className="reel-art" style={{ ["--bg1" as string]: shade(p.palette.body, -0.75), ["--bg2" as string]: shade(p.palette.border, -0.35) }}>
       <span className="reel-art__glow" />
@@ -32,7 +75,7 @@ export function Reels() {
 
   useEffect(() => {
     if (!auto || open !== null) return;
-    const t = setInterval(() => go(1), 3800);
+    const t = setInterval(() => go(1), 5200);
     return () => clearInterval(t);
   }, [auto, open, go]);
 
@@ -42,7 +85,7 @@ export function Reels() {
         eyebrow="The muse reels"
         title="Silk,"
         accent="in motion."
-        note="Drapes filmed where they're worn: lamp rooms, temple lanes, a morning by the sea. Tap the centre reel to watch it full screen."
+        note="Drapes filmed where they're worn: lamp rooms, temple lanes, a morning by the sea. Tap the centre reel to watch it full screen with sound."
       >
         <div className="arrows">
           <button onClick={() => go(-1)} aria-label="Previous reel">
@@ -61,7 +104,7 @@ export function Reels() {
           let off = n - i;
           if (off > reels.length / 2) off -= reels.length;
           if (off < -reels.length / 2) off += reels.length;
-          const meta = REEL_META[p.slug] ?? { place: p.weave, length: "0:15" };
+          const meta = REEL_META[p.slug] ?? { place: p.weave, length: "0:10" };
           return (
             <button
               key={p.id}
@@ -71,7 +114,7 @@ export function Reels() {
               aria-label={off === 0 ? `Play ${p.name}` : `Show ${p.name}`}
               tabIndex={Math.abs(off) > 2 ? -1 : 0}
             >
-              <ReelArt p={p} seed={n} />
+              <ReelArt p={p} seed={n} play={off === 0 && open === null} />
               <span className="reel__top">
                 <span>● Reel {String(n + 1).padStart(2, "0")}</span>
                 <span>{meta.length}</span>
@@ -100,8 +143,12 @@ function ReelViewer({ reels, start, onClose }: { reels: Product[]; start: number
   const [n, setN] = useState(start);
   const [progress, setProgress] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const video = useRef<HTMLVideoElement>(null);
   const p = reels[n];
-  const meta = REEL_META[p.slug] ?? { place: p.weave, length: "0:15" };
+  const meta = REEL_META[p.slug] ?? { place: p.weave, length: "0:10" };
+  const hasVideo = Boolean(film("reels", p.slug));
+  const next = useCallback(() => setN((x) => (x + 1) % reels.length), [reels.length]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -117,23 +164,37 @@ function ReelViewer({ reels, start, onClose }: { reels: Product[]; start: number
     };
   }, [onClose, reels.length]);
 
-  useEffect(() => setProgress(0), [n]);
   useEffect(() => {
+    setProgress(0);
+    setPaused(false);
+  }, [n]);
+
+  // Real video: pause/play the element. Drawn reel: a timer drives the progress bar.
+  useEffect(() => {
+    const v = video.current;
+    if (hasVideo && v) {
+      if (paused) v.pause();
+      else v.play().catch(() => {
+        // Browsers can block sound until the visitor interacts; fall back to muted.
+        setMuted(true);
+      });
+      return;
+    }
     if (paused) return;
     const t = setInterval(() => {
-      setProgress((v) => {
-        if (v >= 100) {
-          setN((x) => (x + 1) % reels.length);
+      setProgress((x) => {
+        if (x >= 100) {
+          next();
           return 0;
         }
-        return v + 1.2;
+        return x + 1.2;
       });
     }, 60);
     return () => clearInterval(t);
-  }, [paused, reels.length]);
+  }, [paused, hasVideo, n, next]);
 
   const prev = reels[(n - 1 + reels.length) % reels.length];
-  const next = reels[(n + 1) % reels.length];
+  const after = reels[(n + 1) % reels.length];
   return (
     <div className="viewer" role="dialog" aria-modal="true" aria-label={`${p.name} reel`} onClick={onClose}>
       <button className="viewer__peek viewer__peek--l" onClick={(e) => (e.stopPropagation(), setN((x) => (x - 1 + reels.length) % reels.length))} aria-label={`Previous: ${prev.name}`}>
@@ -151,13 +212,17 @@ function ReelViewer({ reels, start, onClose }: { reels: Product[]; start: number
             <small>{meta.place}</small>
           </span>
           <span className="viewer__icons">
-            <Sound size={16} />
+            {hasVideo && (
+              <button onClick={(e) => (e.stopPropagation(), setMuted((m) => !m))} aria-label={muted ? "Turn sound on" : "Mute"} className={muted ? "is-muted" : ""}>
+                <Sound size={16} />
+              </button>
+            )}
             <button onClick={(e) => (e.stopPropagation(), onClose())} aria-label="Close">
               <Close size={16} />
             </button>
           </span>
         </div>
-        <ReelArt p={p} seed={n} />
+        <ReelArt key={p.id} p={p} seed={n} play videoRef={video} muted={muted} onTime={setProgress} onEnded={next} />
         {paused && (
           <span className="viewer__paused">
             <Play size={22} />
@@ -178,9 +243,9 @@ function ReelViewer({ reels, start, onClose }: { reels: Product[]; start: number
           </div>
         </div>
       </div>
-      <button className="viewer__peek viewer__peek--r" onClick={(e) => (e.stopPropagation(), setN((x) => (x + 1) % reels.length))} aria-label={`Next: ${next.name}`}>
-        <ReelArt p={next} seed={n + 1} />
-        <span>{next.name}</span>
+      <button className="viewer__peek viewer__peek--r" onClick={(e) => (e.stopPropagation(), next())} aria-label={`Next: ${after.name}`}>
+        <ReelArt p={after} seed={n + 1} />
+        <span>{after.name}</span>
       </button>
     </div>
   );
@@ -209,8 +274,14 @@ export function Bridal() {
               onClick={() => setI(n)}
               aria-label={q.name}
             >
-              <span className="arch__bg" style={{ ["--bg1" as string]: shade(q.palette.body, -0.45), ["--bg2" as string]: shade(q.palette.border, 0.15) }} />
-              <Figure palette={q.palette} seed={n + 1} pose={(n % 2) as 0 | 1} className="arch__fig" />
+              {photo("bridal", q.slug) ? (
+                <img src={photo("bridal", q.slug)!} alt={`${q.name}, ${q.weave}`} className="arch__img" loading="lazy" draggable={false} />
+              ) : (
+                <>
+                  <span className="arch__bg" style={{ ["--bg1" as string]: shade(q.palette.body, -0.45), ["--bg2" as string]: shade(q.palette.border, 0.15) }} />
+                  <Figure palette={q.palette} seed={n + 1} pose={(n % 2) as 0 | 1} className="arch__fig" />
+                </>
+              )}
             </button>
           );
         })}
@@ -270,7 +341,12 @@ export function Weave() {
       </div>
       <SectionHead title="Three silks," accent="one weave." center />
       <div className="weave__ribbon" aria-hidden="true">
-        <WeaveRibbon key={ribbon.map((r) => r.id).join("-")} palettes={ribbon.map((r) => r.palette)} className="weave__cloth" />
+        <WeaveRibbon
+          key={ribbon.map((r) => r.id).join("-")}
+          palettes={ribbon.map((r) => r.palette)}
+          images={ribbon.map((r) => photo("weave", r.slug))}
+          className="weave__cloth"
+        />
         <svg className="weave__thread" viewBox="0 0 1200 120" preserveAspectRatio="none">
           <path d="M0 20 C300 120 700 40 1200 110" />
         </svg>
@@ -310,7 +386,7 @@ export function Weave() {
                 aria-pressed={picked.includes(s.id)}
                 aria-label={s.name}
               >
-                <Swatch palette={s.palette} round />
+                {photo("weave", s.slug) ? <img src={photo("weave", s.slug)!} alt="" draggable={false} /> : <Swatch palette={s.palette} round />}
                 {picked.includes(s.id) && <i>{picked.indexOf(s.id) + 1}</i>}
               </button>
             ))}

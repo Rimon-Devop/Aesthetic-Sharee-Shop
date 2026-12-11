@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ProductArt } from "@/components/art/Silk";
+import { Thumb } from "@/components/store/Thumb";
 import { useStore } from "@/components/store/StoreContext";
 import { inr } from "@/lib/pricing";
 
@@ -87,7 +87,7 @@ export function CheckoutForm({ cancelled }: { cancelled: boolean }) {
           {lines.map((l) => (
             <li key={`${l.productId}-${l.size}`}>
               <span className="checkout__thumb">
-                <ProductArt palette={l.palette} category={l.category} variant={l.category === "jewellery" ? "auto" : "hanging"} />
+                <Thumb slug={l.slug} palette={l.palette} category={l.category} name={l.name} />
               </span>
               <span>
                 <b>{l.name}</b>

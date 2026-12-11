@@ -401,7 +401,7 @@ export { shade };
 
 /* ── Flowing ribbon of joined silks (The Weave) ────────────────────────── */
 
-export function WeaveRibbon({ palettes, className }: { palettes: Palette[]; className?: string }) {
+export function WeaveRibbon({ palettes, images = [], className }: { palettes: Palette[]; images?: (string | null)[]; className?: string }) {
   const uid = useId().replace(/:/g, "");
   const SEG = 300;
   const list = palettes.length ? palettes : [];
@@ -447,7 +447,11 @@ export function WeaveRibbon({ palettes, className }: { palettes: Palette[]; clas
             const i = k % list.length;
             return (
               <g key={k} transform={`translate(${k * SEG} 0)`}>
-                <rect width={SEG + 1} height="220" fill={`url(#wm${uid}${i})`} />
+                {images[i] ? (
+                  <image href={images[i]!} width={SEG + 1} height="220" preserveAspectRatio="xMidYMid slice" />
+                ) : (
+                  <rect width={SEG + 1} height="220" fill={`url(#wm${uid}${i})`} />
+                )}
                 <rect x={SEG - 40} width="40" height="220" fill={`url(#wb${uid}${i})`} opacity="0.95" />
               </g>
             );

@@ -8,6 +8,8 @@ import { SIZES } from "@/lib/content";
 import { inr, FREE_SHIPPING_OVER } from "@/lib/pricing";
 import { CATEGORY_LABELS } from "@/lib/types";
 import { useStore } from "./StoreContext";
+import { Thumb } from "./Thumb";
+import { hero } from "@/lib/media";
 import { IS_STATIC } from "@/lib/env";
 import { Arrow, Close, Heart, Minus, Plus } from "./Icons";
 
@@ -51,7 +53,7 @@ export function CartDrawer() {
               {lines.map((l) => (
                 <li key={`${l.productId}-${l.size}`}>
                   <span className="drawer__thumb">
-                    <ProductArt palette={l.palette} category={l.category} variant={l.category === "jewellery" ? "auto" : "hanging"} />
+                    <Thumb slug={l.slug} palette={l.palette} category={l.category} name={l.name} />
                   </span>
                   <span className="drawer__info">
                     <small>{CATEGORY_LABELS[l.category]}</small>
@@ -139,7 +141,9 @@ export function QuickView() {
           <Close size={16} />
         </button>
         <div className="modal__art">
-          {p.category === "jewellery" || p.category.includes("blouse") ? (
+          {hero(p) ? (
+            <img src={hero(p)!.src} alt={p.name} className={`modal__img modal__img--${hero(p)!.fit}`} />
+          ) : p.category === "jewellery" || p.category.includes("blouse") ? (
             <ProductArt palette={p.palette} category={p.category} />
           ) : (
             <Figure palette={p.palette} seed={p.id} halfSaree={p.category === "half-saree"} />

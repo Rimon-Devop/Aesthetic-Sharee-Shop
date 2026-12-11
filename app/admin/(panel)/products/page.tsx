@@ -2,7 +2,7 @@ import Link from "next/link";
 import { listProducts } from "@/lib/db";
 import { inr } from "@/lib/pricing";
 import { CATEGORY_LABELS, type Category } from "@/lib/types";
-import { ProductArt } from "@/components/art/Silk";
+import { Thumb } from "@/components/store/Thumb";
 import { toggleProduct } from "../../actions";
 
 export default async function Products({ searchParams }: { searchParams: Promise<{ saved?: string; deleted?: string; cat?: string; q?: string }> }) {
@@ -55,7 +55,7 @@ export default async function Products({ searchParams }: { searchParams: Promise
                 <td>
                   <div className="adm-piece">
                     <span className="adm-thumb">
-                      <ProductArt palette={p.palette} category={p.category} variant={p.category === "jewellery" ? "auto" : "swatch"} />
+                      <Thumb slug={p.slug} palette={p.palette} category={p.category} fallback="swatch" />
                     </span>
                     <span>
                       <b>{p.name}</b>

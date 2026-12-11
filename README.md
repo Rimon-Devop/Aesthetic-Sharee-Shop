@@ -35,6 +35,13 @@ All product artwork is drawn with SVG from each product's colours (body, border,
 New products added in the admin panel get artwork automatically.
 To use real photography later, swap the components in `components/art/`.
 
+## Photos and videos
+
+Real photography lives in `public/media/<section>/<product-slug>.webp` (videos as `.mp4` with a `-poster.webp`).
+`lib/media-index.json` lists what exists; after adding or removing files run `node scripts/gen-media-index.mjs`.
+Any product without a photo falls back to the drawn SVG artwork, so pieces added in the admin panel always show something.
+`media-manifest.json` maps every production ID (e.g. `MOODS-03`) to its section and file.
+
 ## Getting started
 
 Requires **Node.js 22.13+**.

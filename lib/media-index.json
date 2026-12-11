@@ -1,0 +1,117 @@
+{
+  "bridal": [
+    "bandhej-sangeet-silk",
+    "kanchi-zari-brocade",
+    "kumkum-bridal-brocade",
+    "mangalam-pattu",
+    "muhurtham-red",
+    "rani-mehendi-silk",
+    "reception-night-plum",
+    "varamahalakshmi-gold"
+  ],
+  "film": [
+    "feel-the-drape"
+  ],
+  "hero": [
+    "slide-1",
+    "slide-2"
+  ],
+  "intro": [
+    "curtain",
+    "curtain-lift"
+  ],
+  "jewellery": [
+    "cobalt-bangle-stack",
+    "elephant-oddiyanam",
+    "emerald-jhumkas",
+    "emerald-temple-choker",
+    "lakshmi-coin-necklace"
+  ],
+  "looks": [
+    "arakku-festival",
+    "cobalt-evening",
+    "ivory-muhurtham",
+    "peacock-morning",
+    "rani-sangeet",
+    "turmeric-pooja"
+  ],
+  "moods": [
+    "arakku-temple-silk",
+    "ivory-elephant-border",
+    "manjal-mangalam",
+    "mayil-kanjivaram",
+    "rani-pink-pattu",
+    "royal-cobalt-kanjivaram"
+  ],
+  "muse": [
+    "agni-tissue-silk",
+    "arakku-temple-silk",
+    "cocoa-chiffon-drape",
+    "kumkum-bridal-brocade",
+    "magenta-shot-silk",
+    "mangalam-pattu",
+    "neelambari-silk",
+    "sindoor-paithani",
+    "swarna-kanjivaram",
+    "wine-georgette-flight"
+  ],
+  "pick": [
+    "benares-gold",
+    "bengal-garden",
+    "kanchi-rani",
+    "korvai-check",
+    "magenta-shot-silk",
+    "monsoon-silk",
+    "murshidabad-maroon",
+    "palace-check",
+    "sindoor-zari"
+  ],
+  "rack": [
+    "arakku-temple-silk",
+    "benares-gold",
+    "coral-and-teal-half-saree",
+    "dusty-rose-silk-blouse",
+    "emerald-full-sleeve-blouse",
+    "ivory-brocade-full-sleeve-blouse",
+    "ivory-elephant-border",
+    "kalyani-rose-checks",
+    "kamalam-half-saree",
+    "kanchi-zari-brocade",
+    "koorai-madras-checks",
+    "korvai-check",
+    "magenta-silk-blouse-with-gold-work",
+    "manjal-mangalam",
+    "mayil-kanjivaram",
+    "midnight-navy-full-sleeve-blouse",
+    "mustard-and-blue-half-saree",
+    "mustard-half-sleeve-blouse",
+    "neelam-zari-stripe",
+    "paachai-pattu-checks",
+    "palace-check",
+    "rani-pink-pattu",
+    "royal-cobalt-kanjivaram",
+    "silver-tissue-brocade",
+    "temple-gold-brocade",
+    "temple-red-full-sleeve-blouse",
+    "wine-and-green-half-saree"
+  ],
+  "reels": [
+    "arakku-temple-silk",
+    "galli-sindoor",
+    "kaali-banarasi",
+    "magenta-shot-silk",
+    "marina-morning",
+    "neelambari-silk",
+    "pachai-pattu",
+    "ponni-kanjivaram",
+    "wine-georgette-flight"
+  ],
+  "weave": [
+    "kanchi-rani",
+    "koorai-madras-checks",
+    "monsoon-silk",
+    "neelam-zari-stripe",
+    "rani-pink-pattu",
+    "temple-gold-brocade"
+  ]
+}

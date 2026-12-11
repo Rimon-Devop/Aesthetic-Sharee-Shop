@@ -1,7 +1,10 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { Figure, ProductArt, Swatch } from "@/components/art/Silk";
+import { Figure } from "@/components/art/Silk";
+import { photo } from "@/lib/media";
+import { slugify } from "@/lib/slug";
+import { Thumb } from "./Thumb";
 import { LOOKS } from "@/lib/content";
 import { inr } from "@/lib/pricing";
 import type { Product } from "@/lib/types";
@@ -27,7 +30,11 @@ export function Moods() {
         {moods.map((p, i) => (
           <button key={p.id} className="mood reveal" style={{ ["--d" as string]: `${i * 70}ms` }} onClick={() => setQuick(p)}>
             <span className="mood__arch">
-              <Figure palette={p.palette} seed={i} pose={(i % 2) as 0 | 1} className="mood__fig" />
+              {photo("moods", p.slug) ? (
+                <img src={photo("moods", p.slug)!} alt={`${p.name}, ${p.weave}`} className="mood__img" loading="lazy" />
+              ) : (
+                <Figure palette={p.palette} seed={i} pose={(i % 2) as 0 | 1} className="mood__fig" />
+              )}
             </span>
             <span className="mood__label">{p.weave}</span>
             <span className="mood__name">{p.name}</span>
@@ -73,7 +80,11 @@ export function TryLook() {
                 aria-label={`Look: ${l.name}`}
                 aria-pressed={off === 0}
               >
-                <Figure palette={s.palette} blouse={b?.palette.body} seed={n + 1} pose={(n % 3) as 0 | 1 | 2} />
+                {photo("looks", slugify(l.name)) ? (
+                  <img src={photo("looks", slugify(l.name))!} alt={`${l.name} look`} className="look__img" loading="lazy" />
+                ) : (
+                  <Figure palette={s.palette} blouse={b?.palette.body} seed={n + 1} pose={(n % 3) as 0 | 1 | 2} />
+                )}
               </button>
             );
           })}
@@ -100,13 +111,7 @@ export function TryLook() {
           {look.items.map((p) => (
             <li key={p.id}>
               <span className="look__thumb">
-                {p.category === "jewellery" ? (
-                  <ProductArt palette={p.palette} category={p.category} />
-                ) : p.category.includes("blouse") ? (
-                  <ProductArt palette={p.palette} category={p.category} variant="hanging" />
-                ) : (
-                  <Swatch palette={p.palette} />
-                )}
+                <Thumb slug={p.slug} palette={p.palette} category={p.category} fallback={p.category.includes("blouse") ? "hanging" : "swatch"} />
               </span>
               <span className="look__info">
                 <small>THARI · {CATEGORY_LABELS[p.category]}</small>
@@ -189,7 +194,11 @@ export function PickSilk() {
           >
             <h3 className="pcard__name">{p.name}</h3>
             <button className="pcard__art" onClick={() => setQuick(p)} aria-label={`View ${p.name}`}>
-              <Figure palette={p.palette} seed={i + 2} pose={(i % 3) as 0 | 1 | 2} />
+              {photo("pick", p.slug) ? (
+                <img src={photo("pick", p.slug)!} alt={p.name} loading="lazy" draggable={false} />
+              ) : (
+                <Figure palette={p.palette} seed={i + 2} pose={(i % 3) as 0 | 1 | 2} />
+              )}
             </button>
             <span className="pcard__price">{inr(p.price)}</span>
             <button className={`pcard__wish ${wish.includes(p.id) ? "is-on" : ""}`} aria-label="Save" onClick={() => toggleWish(p.id)}>

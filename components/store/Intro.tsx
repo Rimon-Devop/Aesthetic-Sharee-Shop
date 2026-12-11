@@ -68,8 +68,20 @@ export function Loader() {
 }
 
 const SLIDES = [
-  { title: "Woven for the Divine.", copy: "THARI brings the temple looms of Kanchipuram home. Kanjivaram silk in heritage colours, woven in real zari and finished by hand.", tag: "Kanchipuram · since 1962" },
-  { title: "Made to move with you.", copy: "Heavy enough to fall true, soft enough to dance in. Silks for the mandapam, the reception and every day after.", tag: "The drape" },
+  {
+    title: "Woven for the Divine.",
+    copy: "THARI brings the temple looms of Kanchipuram home. Kanjivaram silk in heritage colours, woven in real zari and finished by hand.",
+    tag: "Kanchipuram · since 1962",
+    image: "/media/hero/slide-1.webp",
+    alt: "A woman in a maroon Kanjivaram silk saree with a gold zari border, standing in a temple courtyard",
+  },
+  {
+    title: "Made to move with you.",
+    copy: "Heavy enough to fall true, soft enough to dance in. Silks for the mandapam, the reception and every day after.",
+    tag: "The drape",
+    image: "/media/hero/slide-2.webp",
+    alt: "A woman in an old-gold Kanjivaram saree walking through a temple courtyard, her pallu lifting behind her",
+  },
 ];
 
 export function Hero() {
@@ -85,17 +97,13 @@ export function Hero() {
       <div className="hero__frame">
         {SLIDES.map((s, n) => (
           <div key={n} className={`hero__slide ${n === i ? "is-on" : ""}`} aria-hidden={n !== i}>
-            {n === 0 ? (
+            {s.image ? (
               <div className="hero__photo">
-                <img src={asset("/media/hero/slide-1.webp")} alt="" className="hero__photo-bg" />
-                <img
-                  src={asset("/media/hero/slide-1.webp")}
-                  alt="A woman in a maroon Kanjivaram silk saree with a gold zari border, standing in a temple courtyard"
-                  className="hero__photo-main"
-                />
+                <img src={asset(s.image)} alt="" className="hero__photo-bg" />
+                <img src={asset(s.image)} alt={s.alt} className="hero__photo-main" fetchPriority={n === 0 ? "high" : "auto"} />
               </div>
             ) : (
-              <Showroom variant={1} className="hero__art" />
+              <Showroom variant={n as 0 | 1} className="hero__art" />
             )}
           </div>
         ))}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { countSubscribers, listOrders, listProducts } from "@/lib/db";
 import { inr } from "@/lib/pricing";
-import { ProductArt } from "@/components/art/Silk";
+import { Thumb } from "@/components/store/Thumb";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 
 export default async function Dashboard() {
@@ -88,7 +88,7 @@ export default async function Dashboard() {
               {low.slice(0, 6).map((p) => (
                 <li key={p.id}>
                   <span className="adm-thumb">
-                    <ProductArt palette={p.palette} category={p.category} variant={p.category === "jewellery" ? "auto" : "swatch"} />
+                    <Thumb slug={p.slug} palette={p.palette} category={p.category} fallback="swatch" />
                   </span>
                   <Link href={`/admin/products/${p.id}`}>{p.name}</Link>
                   <span className={`adm-stock ${p.stock === 0 ? "is-out" : ""}`}>{p.stock === 0 ? "Sold out" : `${p.stock} left`}</span>

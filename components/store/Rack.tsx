@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Figure, Hanging, WeaveRibbon, shade } from "@/components/art/Silk";
+import { Figure, Hanging, shade } from "@/components/art/Silk";
+import { film as filmOf, photo } from "@/lib/media";
 import { inr } from "@/lib/pricing";
 import { CATEGORY_LABELS, type Category } from "@/lib/types";
 import { useStore } from "./StoreContext";
@@ -38,8 +39,18 @@ export function Rail() {
         <div className="rail__bar" />
         <div className="rail__items" key={cat}>
           {shown.map((p, i) => (
-            <button key={p.id} className="hanger" style={{ ["--d" as string]: `${i * 45}ms` }} onClick={() => setQuick(p)} aria-label={`${p.name}, ${inr(p.price)}`}>
-              <Hanging palette={p.palette} category={p.category} />
+            <button
+              key={p.id}
+              className={`hanger ${photo("rack", p.slug) ? "hanger--photo" : ""}`}
+              style={{ ["--d" as string]: `${i * 45}ms` }}
+              onClick={() => setQuick(p)}
+              aria-label={`${p.name}, ${inr(p.price)}`}
+            >
+              {photo("rack", p.slug) ? (
+                <img src={photo("rack", p.slug)!} alt="" loading="lazy" draggable={false} />
+              ) : (
+                <Hanging palette={p.palette} category={p.category} />
+              )}
               <span className="hanger__tag">
                 <b>{p.name}</b>
                 {inr(p.price)}
@@ -113,7 +124,11 @@ export function Muse() {
             style={{ ["--bg1" as string]: shade(p.palette.body, -0.7), ["--bg2" as string]: shade(p.palette.body, -0.25) }}
           >
             <span className="muse__num">{String(i + 1).padStart(2, "0")}</span>
-            <Figure palette={p.palette} seed={i + 4} pose={(i % 3) as 0 | 1 | 2} className="muse__fig" />
+            {photo("muse", p.slug) ? (
+              <img src={photo("muse", p.slug)!} alt={`${p.name}, ${p.weave}`} className="muse__img" loading="lazy" draggable={false} />
+            ) : (
+              <Figure palette={p.palette} seed={i + 4} pose={(i % 3) as 0 | 1 | 2} className="muse__fig" />
+            )}
             <div className="muse__copy">
               <small>{p.weave}</small>
               <h3>{p.name}</h3>
@@ -157,26 +172,43 @@ export function FeelDrape() {
   const film = muse.slice(0, 3);
   const side = muse.slice(3, 9);
   const [playing, setPlaying] = useState(true);
+  const video = useRef<HTMLVideoElement>(null);
+  const clip = filmOf("film", "feel-the-drape");
   const lead = film[0];
+
+  useEffect(() => {
+    const v = video.current;
+    if (!v) return;
+    if (playing) v.play().catch(() => setPlaying(false));
+    else v.pause();
+  }, [playing]);
+
   if (!lead) return null;
+  const tile = (p: (typeof side)[number], i: number, r: number) => (
+    <span key={p.id} className="drape__tile" style={{ ["--r" as string]: `${r}deg` }}>
+      {photo("muse", p.slug) ? <img src={photo("muse", p.slug)!} alt={p.name} loading="lazy" /> : <Figure palette={p.palette} seed={i} />}
+    </span>
+  );
   return (
     <section className="section drape">
-      <div className="drape__side">
-        {side.slice(0, 3).map((p, i) => (
-          <span key={p.id} className="drape__tile" style={{ ["--r" as string]: `${(i - 1) * 3}deg` }}>
-            <Figure palette={p.palette} seed={i} />
-          </span>
-        ))}
-      </div>
+      <div className="drape__side">{side.slice(0, 3).map((p, i) => tile(p, i, (i - 1) * 3))}</div>
       <div className="drape__main">
         <SectionHead eyebrow="The muse film" title="Feel" accent="the drape" center />
-        <button className={`drape__film ${playing ? "is-playing" : ""}`} onClick={() => setPlaying((v) => !v)} aria-label={playing ? "Pause film" : "Play film"}>
-          <div className="drape__cloth">
-            <WeaveRibbon palettes={film.map((f) => f.palette)} />
-          </div>
-          <span className="drape__folds" />
-          <Figure palette={lead.palette} seed={5} className="drape__fig" />
-          <span className="drape__light" />
+        <button className={`drape__film ${playing ? "is-playing" : ""} ${clip ? "drape__film--video" : ""}`} onClick={() => setPlaying((v) => !v)} aria-label={playing ? "Pause film" : "Play film"}>
+          {clip ? (
+            <video ref={video} src={clip.src} poster={clip.poster} muted loop playsInline autoPlay preload="metadata" className="drape__video" />
+          ) : (
+            <>
+              <span className="drape__folds" />
+              <Figure palette={lead.palette} seed={5} className="drape__fig" />
+              <span className="drape__light" />
+            </>
+          )}
+          {!playing && (
+            <span className="drape__play" aria-hidden="true">
+              ▶
+            </span>
+          )}
           <span className="drape__cap">
             <small>Now showing</small>
             {film.map((f) => f.name).join(" · ")}
@@ -187,13 +219,7 @@ export function FeelDrape() {
           Purchase the Collection <span className="btn__dot"><Arrow size={12} /></span>
         </button>
       </div>
-      <div className="drape__side">
-        {side.slice(3, 6).map((p, i) => (
-          <span key={p.id} className="drape__tile" style={{ ["--r" as string]: `${(1 - i) * 3}deg` }}>
-            <Figure palette={p.palette} seed={i + 2} pose={1} />
-          </span>
-        ))}
-      </div>
+      <div className="drape__side">{side.slice(3, 6).map((p, i) => tile(p, i + 2, (1 - i) * 3))}</div>
     </section>
   );
 }
