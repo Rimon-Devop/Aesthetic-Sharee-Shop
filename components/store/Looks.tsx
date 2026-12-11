@@ -10,6 +10,7 @@ import { inr } from "@/lib/pricing";
 import type { Product } from "@/lib/types";
 import { CATEGORY_LABELS } from "@/lib/types";
 import { useStore } from "./StoreContext";
+import { scrollToStep, useStepPin, useTrackPin } from "./Pin";
 import { SectionHead } from "./Intro";
 import { Arrow, ArrowLeft, Bag, Heart, Plus } from "./Icons";
 
@@ -48,22 +49,29 @@ export function Moods() {
 /* ── Try the Look ──────────────────────────────────────────────────────── */
 
 export function TryLook() {
-  const { bySlug, addMany, add, toggleWish, wish } = useStore();
+  const { bySlug, addMany, add, toggleWish, wish, setQuick } = useStore();
   const looks = useMemo(
     () =>
       LOOKS.map((l) => ({ ...l, items: l.pieces.map(bySlug).filter(Boolean) as Product[] })).filter((l) => l.items[0]?.category !== "jewellery" && l.items.length),
     [bySlug]
   );
   const [i, setI] = useState(0);
+  const section = useRef<HTMLElement>(null);
+  useStepPin(section, looks.length, setI);
   const look = looks[i];
   if (!look) return null;
   const total = look.items.reduce((s, p) => s + p.price, 0);
   const saree = look.items[0];
   const blouse = look.items.find((p) => p.category.includes("blouse"));
-  const go = (d: number) => setI((x) => (x + d + looks.length) % looks.length);
+  const show = (n: number) => {
+    const t = Math.max(0, Math.min(looks.length - 1, n));
+    if (!scrollToStep(section.current, t, looks.length)) setI(t);
+  };
+  const go = (d: number) => show(i + d);
 
   return (
-    <section id="look" className="section look">
+    <section id="look" className="section look pin is-in" ref={section}>
+      <div className="pin__sticky look__inner">
       <div className="look__stage">
         <SectionHead eyebrow="Styled head to toe" title="Try the" accent="Look." note={`${looks.length} looks, styled head to toe. Tap a look to see the pieces.`} />
         <div className="look__figs">
@@ -76,7 +84,7 @@ export function TryLook() {
                 key={l.name}
                 className={`look__fig ${off === 0 ? "is-on" : ""}`}
                 style={{ ["--off" as string]: off, ["--abs" as string]: Math.abs(off) }}
-                onClick={() => setI(n)}
+                onClick={() => show(n)}
                 aria-label={`Look: ${l.name}`}
                 aria-pressed={off === 0}
               >
@@ -90,7 +98,7 @@ export function TryLook() {
           })}
         </div>
         <div className="look__nav">
-          <button onClick={() => go(-1)} aria-label="Previous look">
+          <button onClick={() => go(-1)} aria-label="Previous look" disabled={i === 0}>
             <ArrowLeft size={16} />
           </button>
           <div>
@@ -99,7 +107,7 @@ export function TryLook() {
               {i + 1} of {looks.length} · {look.note}
             </span>
           </div>
-          <button onClick={() => go(1)} aria-label="Next look">
+          <button onClick={() => go(1)} aria-label="Next look" disabled={i === looks.length - 1}>
             <Arrow size={16} />
           </button>
         </div>
@@ -110,7 +118,7 @@ export function TryLook() {
         <ul>
           {look.items.map((p) => (
             <li key={p.id}>
-              <span className="look__thumb">
+              <span className="look__thumb" role="button" tabIndex={0} onClick={() => setQuick(p)} onKeyDown={(e) => e.key === "Enter" && setQuick(p)} aria-label={`View ${p.name}`}>
                 <Thumb slug={p.slug} palette={p.palette} category={p.category} fallback={p.category.includes("blouse") ? "hanging" : "swatch"} />
               </span>
               <span className="look__info">
@@ -141,6 +149,7 @@ export function TryLook() {
           Add full look to bag <span className="btn__dot"><Bag size={12} /></span>
         </button>
       </aside>
+      </div>
     </section>
   );
 }
@@ -151,6 +160,19 @@ export function PickSilk() {
   const { bySection, add, toggleWish, wish, setQuick } = useStore();
   const items = bySection("pick");
   const track = useRef<HTMLDivElement>(null);
+  const section = useRef<HTMLElement>(null);
+  // Cards ride a gentle wave as they slide past, like the original.
+  useTrackPin(section, track, [items.length], () => {
+    const t = track.current;
+    if (!t) return;
+    const mid = window.innerWidth / 2;
+    t.querySelectorAll<HTMLElement>(".pcard").forEach((c) => {
+      const r = c.getBoundingClientRect();
+      const d = (r.left + r.width / 2 - mid) / window.innerWidth;
+      c.style.setProperty("--wy", `${(Math.sin(d * Math.PI * 2.2) * 18).toFixed(1)}px`);
+      c.style.setProperty("--wr", `${(d * 7).toFixed(2)}deg`);
+    });
+  });
 
   const tilt = (e: React.PointerEvent<HTMLElement>) => {
     const el = e.currentTarget;
@@ -166,22 +188,15 @@ export function PickSilk() {
     e.currentTarget.style.setProperty("--rx", "0deg");
     e.currentTarget.style.setProperty("--ry", "0deg");
   };
-  const scroll = (d: number) => track.current?.scrollBy({ left: d * 320, behavior: "smooth" });
 
   return (
-    <section id="pick" className="section pick">
+    <section id="pick" className="section pick pin is-in" ref={section}>
+      <div className="pin__sticky">
       <SectionHead title="Pick a" accent="Silk">
         <p>
           Tilt a card, press it, poke the silk. Hit <span className="inline-plus">+</span> to drop a saree into your bag.
         </p>
-        <div className="arrows">
-          <button onClick={() => scroll(-1)} aria-label="Scroll left">
-            <ArrowLeft size={16} />
-          </button>
-          <button onClick={() => scroll(1)} aria-label="Scroll right">
-            <Arrow size={16} />
-          </button>
-        </div>
+        <span className="drag-hint">↓ Scroll to browse</span>
       </SectionHead>
       <div className="pick__track" ref={track}>
         {items.map((p, i) => (
@@ -210,6 +225,7 @@ export function PickSilk() {
             <span className="pcard__glare" />
           </article>
         ))}
+      </div>
       </div>
     </section>
   );

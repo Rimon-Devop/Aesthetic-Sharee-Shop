@@ -7,6 +7,7 @@ import { film, photo } from "@/lib/media";
 import { inr } from "@/lib/pricing";
 import type { Product } from "@/lib/types";
 import { useStore } from "./StoreContext";
+import { scrollToStep, useStepPin } from "./Pin";
 import { SectionHead } from "./Intro";
 import { Arrow, ArrowLeft, Close, Heart, Pause, Play, Sound } from "./Icons";
 
@@ -68,19 +69,18 @@ function ReelArt({
 export function Reels() {
   const { bySection } = useStore();
   const reels = [...bySection("reels"), ...bySection("muse").slice(0, 4)];
-  const [i, setI] = useState(Math.min(2, reels.length - 1));
-  const [auto, setAuto] = useState(true);
+  const [i, setI] = useState(0);
   const [open, setOpen] = useState<number | null>(null);
-  const go = useCallback((d: number) => setI((x) => (x + d + reels.length) % reels.length), [reels.length]);
-
-  useEffect(() => {
-    if (!auto || open !== null) return;
-    const t = setInterval(() => go(1), 5200);
-    return () => clearInterval(t);
-  }, [auto, open, go]);
+  const section = useRef<HTMLElement>(null);
+  useStepPin(section, reels.length, setI, 45);
+  const show = (n: number) => {
+    const t = Math.max(0, Math.min(reels.length - 1, n));
+    if (!scrollToStep(section.current, t, reels.length)) setI(t);
+  };
 
   return (
-    <section className="section reels">
+    <section className="section reels pin is-in" ref={section}>
+      <div className="pin__sticky">
       <SectionHead
         eyebrow="The muse reels"
         title="Silk,"
@@ -88,29 +88,24 @@ export function Reels() {
         note="Drapes filmed where they're worn: lamp rooms, temple lanes, a morning by the sea. Tap the centre reel to watch it full screen with sound."
       >
         <div className="arrows">
-          <button onClick={() => go(-1)} aria-label="Previous reel">
+          <button onClick={() => show(i - 1)} aria-label="Previous reel" disabled={i === 0}>
             <ArrowLeft size={14} />
           </button>
-          <button className="is-dark" onClick={() => setAuto((a) => !a)} aria-label={auto ? "Pause carousel" : "Play carousel"}>
-            {auto ? <Pause size={12} /> : <Play size={12} />}
-          </button>
-          <button onClick={() => go(1)} aria-label="Next reel">
+          <button onClick={() => show(i + 1)} aria-label="Next reel" disabled={i === reels.length - 1}>
             <Arrow size={14} />
           </button>
         </div>
       </SectionHead>
       <div className="reels__stage">
         {reels.map((p, n) => {
-          let off = n - i;
-          if (off > reels.length / 2) off -= reels.length;
-          if (off < -reels.length / 2) off += reels.length;
+          const off = n - i;
           const meta = REEL_META[p.slug] ?? { place: p.weave, length: "0:10" };
           return (
             <button
               key={p.id}
               className={`reel ${off === 0 ? "is-on" : ""}`}
               style={{ ["--off" as string]: off, ["--abs" as string]: Math.abs(off), zIndex: 20 - Math.abs(off) }}
-              onClick={() => (off === 0 ? setOpen(n) : setI(n))}
+              onClick={() => (off === 0 ? setOpen(n) : show(n))}
               aria-label={off === 0 ? `Play ${p.name}` : `Show ${p.name}`}
               tabIndex={Math.abs(off) > 2 ? -1 : 0}
             >
@@ -132,6 +127,7 @@ export function Reels() {
             </button>
           );
         })}
+      </div>
       </div>
       {open !== null && <ReelViewer reels={reels} start={open} onClose={() => setOpen(null)} />}
     </section>
@@ -256,12 +252,19 @@ function ReelViewer({ reels, start, onClose }: { reels: Product[]; start: number
 export function Bridal() {
   const { bySection, add, toggleWish, wish } = useStore();
   const items = bySection("bridal");
-  const [i, setI] = useState(Math.floor(items.length / 2));
+  const [i, setI] = useState(0);
+  const section = useRef<HTMLElement>(null);
+  useStepPin(section, items.length, setI, 45);
   const p = items[i];
   if (!p) return null;
-  const go = (d: number) => setI((x) => (x + d + items.length) % items.length);
+  const show = (n: number) => {
+    const t = Math.max(0, Math.min(items.length - 1, n));
+    if (!scrollToStep(section.current, t, items.length)) setI(t);
+  };
+  const go = (d: number) => show(i + d);
   return (
-    <section id="bridal" className="section bridal">
+    <section id="bridal" className="section bridal pin is-in" ref={section}>
+      <div className="pin__sticky">
       <SectionHead eyebrow="For the muhurtham and every vow after" title="The Bridal" accent="Collection" center />
       <div className="bridal__arc">
         {items.map((q, n) => {
@@ -271,7 +274,7 @@ export function Bridal() {
               key={q.id}
               className={`arch ${off === 0 ? "is-on" : ""}`}
               style={{ ["--off" as string]: off, ["--abs" as string]: Math.abs(off), zIndex: 20 - Math.abs(off) }}
-              onClick={() => setI(n)}
+              onClick={() => show(n)}
               aria-label={q.name}
             >
               {photo("bridal", q.slug) ? (
@@ -312,6 +315,7 @@ export function Bridal() {
             <span key={n} className={n === i ? "is-on" : ""} />
           ))}
         </div>
+      </div>
       </div>
     </section>
   );

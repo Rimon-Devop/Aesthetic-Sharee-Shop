@@ -6,6 +6,7 @@ import { film as filmOf, photo } from "@/lib/media";
 import { inr } from "@/lib/pricing";
 import { CATEGORY_LABELS, type Category } from "@/lib/types";
 import { useStore } from "./StoreContext";
+import { useTrackPin } from "./Pin";
 import { SectionHead } from "./Intro";
 import { Arrow, Bag, Plus } from "./Icons";
 
@@ -16,20 +17,30 @@ const RAIL_CATS: Category[] = ["silk-saree", "half-saree", "full-sleeve-blouse",
 export function Rail() {
   const { bySection, setQuick } = useStore();
   const all = bySection("rail");
-  const [cat, setCat] = useState<Category | "all">("silk-saree");
+  const [cat, setCat] = useState<Category | "all">("all");
   const shown = cat === "all" ? all : all.filter((p) => p.category === cat);
+  const section = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  useTrackPin(section, track, [cat, shown.length]);
+  const pick = (c: Category | "all") => {
+    setCat(c);
+    // Start the new row from its first piece.
+    const s = section.current;
+    if (s && s.getBoundingClientRect().top < 0) window.scrollTo({ top: s.getBoundingClientRect().top + window.scrollY + 1 });
+  };
   return (
-    <section id="rack" className="section rail">
+    <section id="rack" className="section rail pin is-in" ref={section}>
+      <div className="pin__sticky">
       <SectionHead eyebrow="The collection" title="Every silk," accent="on the rail." center />
       <div className="chips" role="tablist" aria-label="Filter the rack">
-        <button role="tab" aria-selected={cat === "all"} className={cat === "all" ? "is-on" : ""} onClick={() => setCat("all")}>
+        <button role="tab" aria-selected={cat === "all"} className={cat === "all" ? "is-on" : ""} onClick={() => pick("all")}>
           All pieces <span>{all.length}</span>
         </button>
         {RAIL_CATS.map((c) => {
           const n = all.filter((p) => p.category === c).length;
           if (!n) return null;
           return (
-            <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? "is-on" : ""} onClick={() => setCat(c)}>
+            <button key={c} role="tab" aria-selected={cat === c} className={cat === c ? "is-on" : ""} onClick={() => pick(c)}>
               {CATEGORY_LABELS[c]} <span>{n}</span>
             </button>
           );
@@ -37,7 +48,7 @@ export function Rail() {
       </div>
       <div className="rail__wrap">
         <div className="rail__bar" />
-        <div className="rail__items" key={cat}>
+        <div className="rail__items" key={cat} ref={track}>
           {shown.map((p, i) => (
             <button
               key={p.id}
@@ -59,7 +70,8 @@ export function Rail() {
           ))}
         </div>
       </div>
-      <p className="rail__hint">Tap a piece to take it off the rail.</p>
+      <p className="rail__hint">Scroll to walk the rail. Tap a piece to take it off.</p>
+      </div>
     </section>
   );
 }
@@ -70,53 +82,30 @@ export function Muse() {
   const { bySection, add, count, setCartOpen } = useStore();
   const items = bySection("muse").slice(0, 10);
   const track = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
-
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    const onScroll = () => {
-      const mid = el.scrollLeft + el.clientWidth / 2;
-      el.querySelectorAll<HTMLElement>(".muse__card").forEach((c) => {
-        const d = (c.offsetLeft + c.offsetWidth / 2 - mid) / el.clientWidth;
-        c.style.setProperty("--k", d.toFixed(3));
-      });
-    };
-    onScroll();
-    el.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => (el.removeEventListener("scroll", onScroll), window.removeEventListener("resize", onScroll));
-  }, [items.length]);
+  const section = useRef<HTMLElement>(null);
+  // Cards slide past on an arc: the further from centre, the lower and more tilted.
+  useTrackPin(section, track, [items.length], () => {
+    const t = track.current;
+    if (!t) return;
+    const mid = window.innerWidth / 2;
+    t.querySelectorAll<HTMLElement>(".muse__card").forEach((c) => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty("--k", ((r.left + r.width / 2 - mid) / window.innerWidth).toFixed(3));
+    });
+  });
 
   return (
-    <section id="muse" className="section muse">
+    <section id="muse" className="section muse pin is-in" ref={section}>
+      <div className="pin__sticky">
       <SectionHead
         eyebrow="The muse arc"
         title="Draped in devotion."
         accent="Worn in light."
         note="Ten silks, ten muses: Banarasi, Paithani, Kanjivaram and more, shown as they're meant to be worn. Pause on a drape and add it to your cart."
       >
-        <span className="drag-hint">↔ Drag to explore</span>
+        <span className="drag-hint">↓ Scroll to explore</span>
       </SectionHead>
-      <div
-        className="muse__track"
-        ref={track}
-        onPointerDown={(e) => {
-          if (e.pointerType !== "mouse") return;
-          drag.current = { x: e.clientX, left: track.current!.scrollLeft, moved: false };
-        }}
-        onPointerMove={(e) => {
-          if (!drag.current) return;
-          const dx = e.clientX - drag.current.x;
-          if (Math.abs(dx) > 4) drag.current.moved = true;
-          track.current!.scrollLeft = drag.current.left - dx;
-        }}
-        onPointerUp={() => (drag.current = null)}
-        onPointerLeave={() => (drag.current = null)}
-        onClickCapture={(e) => {
-          if (drag.current?.moved) e.stopPropagation();
-        }}
-      >
+      <div className="muse__track" ref={track}>
         {items.map((p, i) => (
           <article
             key={p.id}
@@ -159,6 +148,7 @@ export function Muse() {
         <a className="btn btn--ghost" href="#rack">
           Shop the Rack <Arrow size={14} />
         </a>
+      </div>
       </div>
     </section>
   );

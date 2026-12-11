@@ -3129,3 +3129,220 @@ body:has(.page) {
     height: 230px;
   }
 }
+
+/* ── scroll-driven sections: the stage sticks while scrolling moves the products ── */
+
+.pin {
+  padding: 0 !important;
+  overflow: visible !important; /* an overflow box would stop the stage from sticking */
+}
+.pin__sticky {
+  padding: clamp(64px, 9vw, 120px) var(--pad);
+}
+.pin.is-pinned .pin__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px var(--pad) 46px;
+}
+.pin.is-pinned .shead {
+  margin-bottom: clamp(16px, 2.4vw, 32px);
+}
+
+/* Try the Look */
+.look {
+  display: block;
+  background: none;
+}
+.look .pin__sticky {
+  background: linear-gradient(180deg, #fff, var(--ivory));
+}
+.look__inner,
+.pin.is-pinned .look__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 32px;
+  align-items: center;
+}
+.pin.is-pinned .look__figs {
+  height: clamp(300px, calc(100svh - 330px), 560px);
+}
+.pin.is-pinned .look__panel {
+  position: static;
+}
+.look__thumb[role="button"] {
+  cursor: pointer;
+}
+.look__nav > button:disabled {
+  opacity: 0.3;
+}
+
+/* Pick a Silk */
+.pick .pin__sticky {
+  padding-right: 0;
+}
+.pin.is-pinned .pick__track {
+  overflow: visible;
+  width: max-content;
+  scroll-snap-type: none;
+  padding: 24px 6vw 40px 4px;
+  will-change: transform;
+}
+.pin.is-pinned .pcard,
+.pin.is-pinned .pcard:hover {
+  transform: translateY(var(--wy, 0)) rotate(calc(var(--tilt) * 0.5 + var(--wr, 0deg))) rotateX(var(--rx)) rotateY(var(--ry));
+}
+.pin.is-pinned .pcard {
+  transition: box-shadow 0.45s;
+}
+
+/* The Rack */
+.pin.is-pinned .rail__wrap {
+  overflow: visible;
+  margin-top: 40px;
+}
+.pin.is-pinned .rail__items {
+  width: max-content;
+  min-width: 0;
+  justify-content: flex-start;
+  padding: 0 8vw;
+  will-change: transform;
+  min-height: 0;
+}
+.pin.is-pinned .rail__bar {
+  left: 2%;
+  right: 2%;
+}
+
+/* The Muse */
+.muse .pin__sticky {
+  padding-left: 0;
+  padding-right: 0;
+}
+.muse .shead {
+  padding: 0 var(--pad);
+}
+.pin.is-pinned .muse__track {
+  overflow: visible;
+  width: max-content;
+  padding: 20px 30vw 60px;
+  scroll-snap-type: none;
+  cursor: default;
+  will-change: transform;
+}
+.pin.is-pinned .muse__card {
+  transition: none;
+}
+.pin.is-pinned .muse__ribbon {
+  margin: -20px -20px 16px;
+}
+
+/* Reels and Bridal */
+.reels .pin__sticky,
+.bridal .pin__sticky {
+  overflow: hidden;
+}
+.arrows button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 980px) {
+  .look__inner,
+  .pin.is-pinned .look__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .pin.is-pinned .look__figs {
+    height: clamp(240px, calc(100svh - 500px), 420px);
+  }
+  .pin.is-pinned .look__nav {
+    margin-top: 4px;
+  }
+  .pin.is-pinned .look__panel {
+    padding: 12px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    align-items: center;
+  }
+  .pin.is-pinned .look__panel-h {
+    display: none;
+  }
+  .pin.is-pinned .look__panel ul {
+    display: flex;
+    gap: 6px;
+    margin: 0;
+    grid-column: 1 / -1;
+  }
+  .pin.is-pinned .look__panel li {
+    padding: 0;
+    border: 0;
+  }
+  .pin.is-pinned .look__panel li .look__info,
+  .pin.is-pinned .look__panel li .icon-btn {
+    display: none;
+  }
+  .pin.is-pinned .look__thumb {
+    width: 46px;
+    height: 46px;
+  }
+  .pin.is-pinned .look__total {
+    margin: 0;
+  }
+  .pin.is-pinned .look__panel > .btn {
+    height: 40px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 640px) {
+  .pin.is-pinned .pin__sticky {
+    padding: 72px var(--pad) 40px;
+  }
+  .pin.is-pinned .shead__note p {
+    display: none;
+  }
+  .pin.is-pinned .shead {
+    gap: 8px;
+  }
+  .pin.is-pinned .muse__track {
+    padding: 16px 12vw 50px;
+  }
+  .pin.is-pinned .chips button {
+    height: 30px;
+    font-size: 11.5px;
+  }
+  .pin.is-pinned .rail__wrap {
+    margin-top: 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin .pin__sticky {
+    position: static;
+    height: auto;
+  }
+}
+@media (max-width: 980px) {
+  .pin.is-pinned .look__total span {
+    display: none;
+  }
+  .pin.is-pinned .look__total small {
+    font-size: 11px;
+    color: var(--muted);
+  }
+}
+/* Keep the card buttons in front of the cut-out photo (the card is a 3D scene). */
+.pcard__add,
+.pcard__wish,
+.pcard__price {
+  transform: translateZ(80px);
+  z-index: 3;
+}
+.pcard__add:hover {
+  transform: translateZ(80px) scale(1.12) rotate(90deg);
+}
