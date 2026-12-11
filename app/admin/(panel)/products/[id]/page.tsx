@@ -6,7 +6,7 @@ import { removeProduct, saveProduct } from "../../../actions";
 
 export default async function EditProduct({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const p = getProduct(Number(id));
+  const p = await getProduct(Number(id));
   if (!p) notFound();
   return (
     <>

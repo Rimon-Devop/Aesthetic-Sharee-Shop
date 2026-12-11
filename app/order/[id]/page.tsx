@@ -12,7 +12,7 @@ export const metadata = { title: "Your order — THARI" };
 export default async function OrderPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ session_id?: string }> }) {
   const { id } = await params;
   const { session_id } = await searchParams;
-  let order = getOrder(id);
+  let order = await getOrder(id);
   if (!order) notFound();
 
   // Confirm with Stripe on return, in case the webhook hasn't arrived yet.
@@ -20,8 +20,8 @@ export default async function OrderPage({ params, searchParams }: { params: Prom
   if (s && order.status === "pending" && session_id && session_id === order.sessionId) {
     const session = await s.checkout.sessions.retrieve(session_id).catch(() => null);
     if (session?.payment_status === "paid") {
-      markOrderPaid(id);
-      order = getOrder(id)!;
+      await markOrderPaid(id);
+      order = (await getOrder(id))!;
     }
   }
   const paid = order.status !== "pending" && order.status !== "cancelled";

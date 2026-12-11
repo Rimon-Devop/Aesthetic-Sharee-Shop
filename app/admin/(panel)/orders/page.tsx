@@ -8,7 +8,7 @@ const STATUSES: OrderStatus[] = ["pending", "paid", "shipped", "delivered", "can
 
 export default async function Orders({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
   const { status } = await searchParams;
-  const all = listOrders();
+  const all = await listOrders();
   const orders = status ? all.filter((o) => o.status === status) : all;
   return (
     <>

@@ -80,10 +80,10 @@ export async function saveProduct(id: number | null, _prev: string | null, form:
   const { data, error } = parseProduct(form);
   if (!data) return error ?? "Something is missing.";
   if (id) {
-    if (!getProduct(id)) return "That piece no longer exists.";
-    updateProduct(id, data);
+    if (!await getProduct(id)) return "That piece no longer exists.";
+    await updateProduct(id, data);
   } else {
-    createProduct(data);
+    await createProduct(data);
   }
   revalidatePath("/", "layout");
   redirect("/admin/products?saved=1");
@@ -91,17 +91,17 @@ export async function saveProduct(id: number | null, _prev: string | null, form:
 
 export async function removeProduct(id: number) {
   await guard();
-  deleteProduct(id);
+  await deleteProduct(id);
   revalidatePath("/", "layout");
   redirect("/admin/products?deleted=1");
 }
 
 export async function toggleProduct(id: number) {
   await guard();
-  const p = getProduct(id);
+  const p = await getProduct(id);
   if (!p) return;
   const { id: _i, slug: _s, createdAt: _c, ...rest } = p;
-  updateProduct(id, { ...rest, active: !p.active });
+  await updateProduct(id, { ...rest, active: !p.active });
   revalidatePath("/", "layout");
 }
 
@@ -109,6 +109,6 @@ export async function changeOrderStatus(id: string, form: FormData) {
   await guard();
   const status = String(form.get("status")) as OrderStatus;
   if (!STATUSES.includes(status)) return;
-  setOrderStatus(id, status);
+  await setOrderStatus(id, status);
   revalidatePath("/admin", "layout");
 }

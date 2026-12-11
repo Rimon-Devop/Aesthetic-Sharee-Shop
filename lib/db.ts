@@ -1,75 +1,92 @@
 import "server-only";
-import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { createClient, type Client, type InStatement, type Row } from "@libsql/client";
 import { SEED_PRODUCTS } from "./seed";
 import { slugify } from "./slug";
-
-export { slugify };
 import type { Order, OrderItem, OrderStatus, Customer, Product, Section, Category, Palette } from "./types";
 
-const DB_PATH = process.env.DATABASE_PATH || path.join(process.cwd(), "data", "thari.db");
+export { slugify };
+
+/*
+ * One code path for both setups:
+ * - Local development: a SQLite file at data/thari.db (or DATABASE_PATH).
+ * - Vercel (or any serverless host): a Turso database, set by TURSO_DATABASE_URL + TURSO_AUTH_TOKEN.
+ */
+const REMOTE_URL = process.env.TURSO_DATABASE_URL || process.env.DATABASE_URL;
+const LOCAL_PATH = process.env.DATABASE_PATH || path.join(process.cwd(), "data", "thari.db");
 
 declare global {
   // eslint-disable-next-line no-var
-  var __thariDb: DatabaseSync | undefined;
+  var __thariDb: Promise<Client> | undefined;
 }
 
-function open(): DatabaseSync {
-  if (global.__thariDb) return global.__thariDb;
-  fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
-  const db = new DatabaseSync(DB_PATH);
-  db.exec(`
-    PRAGMA journal_mode = WAL;
-    CREATE TABLE IF NOT EXISTS products (
-      id INTEGER PRIMARY KEY AUTOINCREMENT,
-      slug TEXT UNIQUE NOT NULL,
-      name TEXT NOT NULL,
-      weave TEXT NOT NULL,
-      category TEXT NOT NULL,
-      description TEXT NOT NULL DEFAULT '',
-      price INTEGER NOT NULL,
-      compare_at INTEGER,
-      stock INTEGER NOT NULL DEFAULT 10,
-      palette TEXT NOT NULL,
-      sections TEXT NOT NULL,
-      active INTEGER NOT NULL DEFAULT 1,
-      sort INTEGER NOT NULL DEFAULT 0,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
-    );
-    CREATE TABLE IF NOT EXISTS orders (
-      id TEXT PRIMARY KEY,
-      items TEXT NOT NULL,
-      customer TEXT NOT NULL,
-      subtotal INTEGER NOT NULL,
-      discount INTEGER NOT NULL DEFAULT 0,
-      shipping INTEGER NOT NULL DEFAULT 0,
-      total INTEGER NOT NULL,
-      status TEXT NOT NULL DEFAULT 'pending',
-      provider TEXT NOT NULL,
-      session_id TEXT,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
-    );
-    CREATE TABLE IF NOT EXISTS subscribers (
-      email TEXT PRIMARY KEY,
-      created_at TEXT NOT NULL DEFAULT (datetime('now'))
-    );
-  `);
-  const { n } = db.prepare("SELECT COUNT(*) AS n FROM products").get() as { n: number };
-  if (n === 0) seed(db);
-  global.__thariDb = db;
-  return db;
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS products (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    slug TEXT UNIQUE NOT NULL,
+    name TEXT NOT NULL,
+    weave TEXT NOT NULL,
+    category TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    price INTEGER NOT NULL,
+    compare_at INTEGER,
+    stock INTEGER NOT NULL DEFAULT 10,
+    palette TEXT NOT NULL,
+    sections TEXT NOT NULL,
+    active INTEGER NOT NULL DEFAULT 1,
+    sort INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE TABLE IF NOT EXISTS orders (
+    id TEXT PRIMARY KEY,
+    items TEXT NOT NULL,
+    customer TEXT NOT NULL,
+    subtotal INTEGER NOT NULL,
+    discount INTEGER NOT NULL DEFAULT 0,
+    shipping INTEGER NOT NULL DEFAULT 0,
+    total INTEGER NOT NULL,
+    status TEXT NOT NULL DEFAULT 'pending',
+    provider TEXT NOT NULL,
+    session_id TEXT,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  `CREATE TABLE IF NOT EXISTS subscribers (
+    email TEXT PRIMARY KEY,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+];
+
+async function connect(): Promise<Client> {
+  let client: Client;
+  if (REMOTE_URL) {
+    client = createClient({ url: REMOTE_URL, authToken: process.env.TURSO_AUTH_TOKEN || process.env.DATABASE_AUTH_TOKEN });
+  } else {
+    fs.mkdirSync(path.dirname(LOCAL_PATH), { recursive: true });
+    client = createClient({ url: `file:${LOCAL_PATH}` });
+  }
+  await client.batch(SCHEMA, "write");
+  const { rows } = await client.execute("SELECT COUNT(*) AS n FROM products");
+  if (Number(rows[0].n) === 0) await seed(client);
+  return client;
 }
 
-function seed(db: DatabaseSync) {
-  const ins = db.prepare(
-    `INSERT INTO products (slug,name,weave,category,description,price,compare_at,stock,palette,sections,sort)
-     VALUES (?,?,?,?,?,?,?,?,?,?,?)`
-  );
-  db.exec("BEGIN");
-  SEED_PRODUCTS.forEach((p, i) => {
-    ins.run(
+function db(): Promise<Client> {
+  if (!global.__thariDb) {
+    global.__thariDb = connect().catch((e) => {
+      global.__thariDb = undefined; // retry on the next request
+      throw e;
+    });
+  }
+  return global.__thariDb;
+}
+
+async function seed(client: Client) {
+  const stmts: InStatement[] = SEED_PRODUCTS.map((p, i) => ({
+    sql: `INSERT OR IGNORE INTO products (slug,name,weave,category,description,price,compare_at,stock,palette,sections,sort)
+          VALUES (?,?,?,?,?,?,?,?,?,?,?)`,
+    args: [
       slugify(p.name),
       p.name,
       p.weave,
@@ -80,13 +97,11 @@ function seed(db: DatabaseSync) {
       p.stock ?? 8 + ((i * 7) % 15),
       JSON.stringify(p.palette),
       JSON.stringify(p.sections),
-      i
-    );
-  });
-  db.exec("COMMIT");
+      i,
+    ],
+  }));
+  await client.batch(stmts, "write");
 }
-
-type Row = Record<string, unknown>;
 
 function toProduct(r: Row): Product {
   return {
@@ -117,29 +132,27 @@ function toOrder(r: Row): Order {
     total: Number(r.total),
     status: r.status as OrderStatus,
     provider: r.provider as Order["provider"],
-    sessionId: (r.session_id as string) ?? null,
+    sessionId: r.session_id == null ? null : String(r.session_id),
     createdAt: String(r.created_at),
   };
 }
 
 // ── Products ────────────────────────────────────────────────────────────
 
-export function listProducts(opts: { includeInactive?: boolean } = {}): Product[] {
-  const rows = open()
-    .prepare(`SELECT * FROM products ${opts.includeInactive ? "" : "WHERE active = 1"} ORDER BY sort, id`)
-    .all() as Row[];
+export async function listProducts(opts: { includeInactive?: boolean } = {}): Promise<Product[]> {
+  const { rows } = await (await db()).execute(`SELECT * FROM products ${opts.includeInactive ? "" : "WHERE active = 1"} ORDER BY sort, id`);
   return rows.map(toProduct);
 }
 
-export function getProduct(id: number): Product | null {
-  const r = open().prepare("SELECT * FROM products WHERE id = ?").get(id) as Row | undefined;
-  return r ? toProduct(r) : null;
+export async function getProduct(id: number): Promise<Product | null> {
+  const { rows } = await (await db()).execute({ sql: "SELECT * FROM products WHERE id = ?", args: [id] });
+  return rows[0] ? toProduct(rows[0]) : null;
 }
 
-export function getProductsByIds(ids: number[]): Product[] {
+export async function getProductsByIds(ids: number[]): Promise<Product[]> {
   if (!ids.length) return [];
-  const q = `SELECT * FROM products WHERE id IN (${ids.map(() => "?").join(",")})`;
-  return (open().prepare(q).all(...ids) as Row[]).map(toProduct);
+  const { rows } = await (await db()).execute({ sql: `SELECT * FROM products WHERE id IN (${ids.map(() => "?").join(",")})`, args: ids });
+  return rows.map(toProduct);
 }
 
 export interface ProductInput {
@@ -155,80 +168,88 @@ export interface ProductInput {
   active: boolean;
 }
 
-export function createProduct(p: ProductInput): number {
-  const db = open();
+export async function createProduct(p: ProductInput): Promise<number> {
+  const c = await db();
   let slug = slugify(p.name) || "piece";
-  const exists = db.prepare("SELECT 1 FROM products WHERE slug = ?");
-  if (exists.get(slug)) slug = `${slug}-${crypto.randomBytes(2).toString("hex")}`;
-  const { m } = db.prepare("SELECT COALESCE(MAX(sort),0) AS m FROM products").get() as { m: number };
-  const res = db
-    .prepare(
-      `INSERT INTO products (slug,name,weave,category,description,price,compare_at,stock,palette,sections,active,sort)
-       VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`
-    )
-    .run(slug, p.name, p.weave, p.category, p.description, p.price, p.compareAt, p.stock, JSON.stringify(p.palette), JSON.stringify(p.sections), p.active ? 1 : 0, m + 1);
+  const exists = await c.execute({ sql: "SELECT 1 FROM products WHERE slug = ?", args: [slug] });
+  if (exists.rows.length) slug = `${slug}-${crypto.randomBytes(2).toString("hex")}`;
+  const { rows } = await c.execute("SELECT COALESCE(MAX(sort),0) AS m FROM products");
+  const res = await c.execute({
+    sql: `INSERT INTO products (slug,name,weave,category,description,price,compare_at,stock,palette,sections,active,sort)
+          VALUES (?,?,?,?,?,?,?,?,?,?,?,?)`,
+    args: [slug, p.name, p.weave, p.category, p.description, p.price, p.compareAt, p.stock, JSON.stringify(p.palette), JSON.stringify(p.sections), p.active ? 1 : 0, Number(rows[0].m) + 1],
+  });
   return Number(res.lastInsertRowid);
 }
 
-export function updateProduct(id: number, p: ProductInput) {
-  open()
-    .prepare(
-      `UPDATE products SET name=?, weave=?, category=?, description=?, price=?, compare_at=?, stock=?, palette=?, sections=?, active=? WHERE id=?`
-    )
-    .run(p.name, p.weave, p.category, p.description, p.price, p.compareAt, p.stock, JSON.stringify(p.palette), JSON.stringify(p.sections), p.active ? 1 : 0, id);
+export async function updateProduct(id: number, p: ProductInput) {
+  await (await db()).execute({
+    sql: `UPDATE products SET name=?, weave=?, category=?, description=?, price=?, compare_at=?, stock=?, palette=?, sections=?, active=? WHERE id=?`,
+    args: [p.name, p.weave, p.category, p.description, p.price, p.compareAt, p.stock, JSON.stringify(p.palette), JSON.stringify(p.sections), p.active ? 1 : 0, id],
+  });
 }
 
-export function deleteProduct(id: number) {
-  open().prepare("DELETE FROM products WHERE id = ?").run(id);
+export async function deleteProduct(id: number) {
+  await (await db()).execute({ sql: "DELETE FROM products WHERE id = ?", args: [id] });
 }
 
 // ── Orders ──────────────────────────────────────────────────────────────
 
-export function createOrder(o: Omit<Order, "id" | "createdAt" | "status" | "sessionId">): Order {
+export async function createOrder(o: Omit<Order, "id" | "createdAt" | "status" | "sessionId">): Promise<Order> {
   const id = "TH-" + crypto.randomBytes(4).toString("hex").toUpperCase();
-  open()
-    .prepare(
-      `INSERT INTO orders (id,items,customer,subtotal,discount,shipping,total,status,provider) VALUES (?,?,?,?,?,?,?,'pending',?)`
-    )
-    .run(id, JSON.stringify(o.items), JSON.stringify(o.customer), o.subtotal, o.discount, o.shipping, o.total, o.provider);
-  return getOrder(id)!;
+  await (await db()).execute({
+    sql: `INSERT INTO orders (id,items,customer,subtotal,discount,shipping,total,status,provider) VALUES (?,?,?,?,?,?,?,'pending',?)`,
+    args: [id, JSON.stringify(o.items), JSON.stringify(o.customer), o.subtotal, o.discount, o.shipping, o.total, o.provider],
+  });
+  return (await getOrder(id))!;
 }
 
-export function getOrder(id: string): Order | null {
-  const r = open().prepare("SELECT * FROM orders WHERE id = ?").get(id) as Row | undefined;
-  return r ? toOrder(r) : null;
+export async function getOrder(id: string): Promise<Order | null> {
+  const { rows } = await (await db()).execute({ sql: "SELECT * FROM orders WHERE id = ?", args: [id] });
+  return rows[0] ? toOrder(rows[0]) : null;
 }
 
-export function listOrders(): Order[] {
-  return (open().prepare("SELECT * FROM orders ORDER BY created_at DESC").all() as Row[]).map(toOrder);
+export async function listOrders(): Promise<Order[]> {
+  const { rows } = await (await db()).execute("SELECT * FROM orders ORDER BY created_at DESC");
+  return rows.map(toOrder);
 }
 
-export function setOrderSession(id: string, sessionId: string) {
-  open().prepare("UPDATE orders SET session_id = ? WHERE id = ?").run(sessionId, id);
+export async function setOrderSession(id: string, sessionId: string) {
+  await (await db()).execute({ sql: "UPDATE orders SET session_id = ? WHERE id = ?", args: [sessionId, id] });
 }
 
 /** Marks an order paid once and takes the pieces out of stock. Safe to call twice. */
-export function markOrderPaid(id: string) {
-  const db = open();
-  const o = getOrder(id);
+export async function markOrderPaid(id: string) {
+  const o = await getOrder(id);
   if (!o || o.status !== "pending") return;
-  db.exec("BEGIN");
-  db.prepare("UPDATE orders SET status = 'paid' WHERE id = ?").run(id);
-  const dec = db.prepare("UPDATE products SET stock = MAX(stock - ?, 0) WHERE id = ?");
-  for (const it of o.items) dec.run(it.qty, it.productId);
-  db.exec("COMMIT");
+  const tx = await (await db()).transaction("write");
+  try {
+    // Only the call that flips the status takes the stock, so a webhook and a redirect can't both count it.
+    const flipped = await tx.execute({ sql: "UPDATE orders SET status = 'paid' WHERE id = ? AND status = 'pending'", args: [id] });
+    if (flipped.rowsAffected === 0) {
+      await tx.rollback();
+      return;
+    }
+    for (const it of o.items) {
+      await tx.execute({ sql: "UPDATE products SET stock = MAX(stock - ?, 0) WHERE id = ?", args: [it.qty, it.productId] });
+    }
+    await tx.commit();
+  } finally {
+    tx.close();
+  }
 }
 
-export function setOrderStatus(id: string, status: OrderStatus) {
-  open().prepare("UPDATE orders SET status = ? WHERE id = ?").run(status, id);
+export async function setOrderStatus(id: string, status: OrderStatus) {
+  await (await db()).execute({ sql: "UPDATE orders SET status = ? WHERE id = ?", args: [status, id] });
 }
 
 // ── Newsletter ──────────────────────────────────────────────────────────
 
-export function addSubscriber(email: string) {
-  open().prepare("INSERT OR IGNORE INTO subscribers (email) VALUES (?)").run(email);
+export async function addSubscriber(email: string) {
+  await (await db()).execute({ sql: "INSERT OR IGNORE INTO subscribers (email) VALUES (?)", args: [email] });
 }
 
-export function countSubscribers(): number {
-  return (open().prepare("SELECT COUNT(*) AS n FROM subscribers").get() as { n: number }).n;
+export async function countSubscribers(): Promise<number> {
+  const { rows } = await (await db()).execute("SELECT COUNT(*) AS n FROM subscribers");
+  return Number(rows[0].n);
 }

@@ -7,7 +7,7 @@ import { toggleProduct } from "../../actions";
 
 export default async function Products({ searchParams }: { searchParams: Promise<{ saved?: string; deleted?: string; cat?: string; q?: string }> }) {
   const sp = await searchParams;
-  const all = listProducts({ includeInactive: true });
+  const all = await listProducts({ includeInactive: true });
   const q = (sp.q ?? "").toLowerCase();
   const items = all.filter((p) => (!sp.cat || p.category === sp.cat) && (!q || p.name.toLowerCase().includes(q) || p.weave.toLowerCase().includes(q)));
   return (

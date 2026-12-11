@@ -25,7 +25,7 @@ export async function POST(req: Request) {
   if (!/^\d{6}$/.test(customer.pincode)) return NextResponse.json({ error: "PIN code should be 6 digits." }, { status: 400 });
 
   // Prices always come from the database, never from the browser.
-  const products = new Map(getProductsByIds([...new Set(items.map((i) => i.productId))]).map((p) => [p.id, p]));
+  const products = new Map((await getProductsByIds([...new Set(items.map((i) => i.productId))])).map((p) => [p.id, p]));
   const lines: (OrderItem & { category: import("@/lib/types").Category })[] = [];
   for (const i of items) {
     const p = products.get(i.productId);
@@ -36,7 +36,7 @@ export async function POST(req: Request) {
   }
   const q = quote(lines);
   const s = stripe();
-  const order = createOrder({
+  const order = await createOrder({
     items: lines.map(({ category: _c, ...l }) => l),
     customer,
     subtotal: q.subtotal,
@@ -66,7 +66,7 @@ export async function POST(req: Request) {
       success_url: `${base}/order/${order.id}?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${base}/checkout?cancelled=1`,
     });
-    setOrderSession(order.id, session.id);
+    await setOrderSession(order.id, session.id);
     return NextResponse.json({ url: session.url });
   } catch (e) {
     console.error("Stripe error", e);

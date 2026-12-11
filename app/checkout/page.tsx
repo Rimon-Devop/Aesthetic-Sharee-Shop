@@ -9,7 +9,7 @@ export const metadata = { title: "Checkout — THARI" };
 export default async function Checkout({ searchParams }: { searchParams: Promise<{ cancelled?: string }> }) {
   const { cancelled } = await searchParams;
   return (
-    <StoreProvider products={listProducts()}>
+    <StoreProvider products={await listProducts()}>
       <PageShell step="Checkout">
         <CheckoutForm cancelled={cancelled === "1"} />
       </PageShell>

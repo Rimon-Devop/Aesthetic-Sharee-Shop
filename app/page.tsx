@@ -9,8 +9,8 @@ import { CartDrawer, QuickView, Toast, Reveal, Footer } from "@/components/store
 
 export const dynamic = "force-dynamic";
 
-export default function Home() {
-  const products = listProducts();
+export default async function Home() {
+  const products = await listProducts();
   return (
     <StoreProvider products={products}>
       <Loader />

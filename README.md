@@ -20,7 +20,7 @@ It has an animated storefront, a cart and checkout, Stripe payments and an admin
 - Cart drawer, wishlist, toasts and the "any three silks, 10% off" rule
 
 **Backend**
-- SQLite database (Node's built-in `node:sqlite`, so no native packages), seeded with 56 pieces on first run
+- SQLite database through `@libsql/client`: a local file in development, Turso in production, seeded with 56 pieces on first run
 - Server-side pricing: totals, discounts and stock are always recalculated from the database
 - **Stripe Checkout** (test mode), with a webhook and a check on return. With no Stripe key, it uses a built-in **demo payment** flow instead.
 - Order confirmation page; stock goes down when an order is paid
@@ -83,8 +83,21 @@ Every section, the cart and the wishlist work there. Checkout, payments and the 
 
 To build the static copy yourself: `PAGES_BASE_PATH=/Aesthetic-Sharee-Shop npm run build:pages` (output in `out/`).
 
-## Deploying the full store
+## Deploying the full store on Vercel
 
-The database is a SQLite file, so deploy somewhere with a persistent disk (Render, Railway or Fly.io, for example).
-Set `DATABASE_PATH` to a file on that disk, and set `ADMIN_PASSWORD`, `SESSION_SECRET` and `NEXT_PUBLIC_SITE_URL`.
-Serverless hosts such as Vercel don't keep files between requests. To deploy there, swap `lib/db.ts` for a hosted database like Turso or Postgres.
+The store reads and writes a database (products, orders, newsletter). Locally it uses a SQLite file in `data/`.
+Vercel's servers can't keep files, so on Vercel the same database runs on **Turso** (hosted SQLite). No code changes are needed, only environment variables.
+
+1. On [vercel.com](https://vercel.com), choose **Add New → Project** and import this GitHub repo. Leave the framework as Next.js.
+2. In the project, open **Storage** (or the Marketplace), add **Turso Cloud** and connect it to the project. It adds the database URL and token as environment variables.
+   The app reads `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN`. If the integration uses different names, add these two yourself with the same values.
+3. In **Settings → Environment Variables**, add:
+   - `ADMIN_PASSWORD`: the admin panel password
+   - `SESSION_SECRET`: a long random string
+   - `NEXT_PUBLIC_SITE_URL`: your Vercel address, e.g. `https://aesthetic-sharee-shop.vercel.app`
+   - Optional: `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` for real Stripe test payments (without them, checkout uses demo payments)
+4. Redeploy. On the first visit the database creates its tables and fills in the 56 pieces.
+
+Every push to `main` redeploys automatically.
+
+Other hosts with a persistent disk (Render, Railway, Fly.io) can keep using the local file: set `DATABASE_PATH` to a file on that disk.

@@ -4,9 +4,9 @@ import { inr } from "@/lib/pricing";
 import { ProductArt } from "@/components/art/Silk";
 import { StatusBadge } from "@/components/admin/StatusBadge";
 
-export default function Dashboard() {
-  const orders = listOrders();
-  const products = listProducts({ includeInactive: true });
+export default async function Dashboard() {
+  const orders = await listOrders();
+  const products = await listProducts({ includeInactive: true });
   const paid = orders.filter((o) => ["paid", "shipped", "delivered"].includes(o.status));
   const revenue = paid.reduce((s, o) => s + o.total, 0);
   const toShip = orders.filter((o) => o.status === "paid").length;
@@ -26,7 +26,7 @@ export default function Dashboard() {
     { label: "Revenue", value: inr(revenue), note: `${paid.length} paid orders` },
     { label: "Average order", value: paid.length ? inr(revenue / paid.length) : "—", note: "Paid orders only" },
     { label: "To ship", value: String(toShip), note: "Paid, not yet shipped" },
-    { label: "Pieces live", value: String(products.filter((p) => p.active).length), note: `${countSubscribers()} newsletter subscribers` },
+    { label: "Pieces live", value: String(products.filter((p) => p.active).length), note: `${await countSubscribers()} newsletter subscribers` },
   ];
 
   return (

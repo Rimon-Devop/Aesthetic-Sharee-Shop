@@ -9,7 +9,7 @@ export const metadata = { title: "Payment — THARI" };
 
 export default async function Pay({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const order = getOrder(id);
+  const order = await getOrder(id);
   if (!order || order.provider !== "demo") notFound();
   if (order.status !== "pending") redirect(`/order/${id}`);
   return (

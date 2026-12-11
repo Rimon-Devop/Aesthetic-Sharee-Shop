@@ -13,7 +13,7 @@ const nextConfig: NextConfig = isStatic
       env: { NEXT_PUBLIC_STATIC: "1", NEXT_PUBLIC_BASE_PATH: basePath },
     }
   : {
-      serverExternalPackages: ["stripe"],
+      serverExternalPackages: ["stripe", "@libsql/client", "libsql"],
     };
 
 export default nextConfig;

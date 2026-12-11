@@ -15,7 +15,7 @@ export async function POST(req: Request) {
   }
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
-    if (session.payment_status === "paid" && session.metadata?.orderId) markOrderPaid(session.metadata.orderId);
+    if (session.payment_status === "paid" && session.metadata?.orderId) await markOrderPaid(session.metadata.orderId);
   }
   return NextResponse.json({ received: true });
 }

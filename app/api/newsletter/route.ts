@@ -6,6 +6,6 @@ export async function POST(req: Request) {
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) {
     return NextResponse.json({ error: "Please enter a valid email." }, { status: 400 });
   }
-  addSubscriber(email.trim().toLowerCase());
+  await addSubscriber(email.trim().toLowerCase());
   return NextResponse.json({ ok: true });
 }
